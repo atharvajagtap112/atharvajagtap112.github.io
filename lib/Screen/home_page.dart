@@ -9,6 +9,7 @@ import 'package:portfolio/Providers/theme_provider.dart';
 import 'package:portfolio/Screen/phone_screen_wrapper.dart';
 import 'package:portfolio/const/data.dart';
 import 'package:custom_button_builder/custom_button_builder.dart';
+import 'package:portfolio/widgets/bird.dart';
 import 'package:portfolio/widgets/frosted_container.dart';
 import 'package:portfolio/widgets/rain_cloud.dart';
 import 'package:provider/provider.dart';
@@ -132,9 +133,7 @@ class HomePage extends StatelessWidget {
                                 ..rotateY(-0.07),
                               alignment: Alignment.topCenter,
                               child: FrostedContainer(
-                                onTap: () {
-                                  currentState.launchInBrowser("https://www.linkedin.com/in/atharva-jagtap112/");
-                                },
+                               
                                 height: 175.5 * theme.heightRatio,
                                 width: 245 * theme.widthRatio,
                                 child: Center(
@@ -144,12 +143,12 @@ class HomePage extends StatelessWidget {
                                       mainAxisAlignment:
                                           MainAxisAlignment.center,
                                       children: [
-                                        Image.asset(
-                                          "assets/icons/topMate.png",
-                                          width: 50 *
+                                        Bird(
+                                          
+                                          width: 100 *
                                               theme.widthRatio *
                                               theme.heightRatio,
-                                          height: 50 *
+                                          height: 100 *
                                               theme.widthRatio *
                                               theme.heightRatio,
                                         ),
@@ -157,19 +156,24 @@ class HomePage extends StatelessWidget {
                                           height: 10 * theme.heightRatio,
                                         ),
                                         Flexible(
-                                            child: AutoSizeText(
-                                          "Let's connect!",
-                                          style: GoogleFonts.exo(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.w700,
-                                            fontSize: 28 *
-                                                theme.widthRatio *
-                                                theme.heightRatio,
-                                          ),
-                                          textAlign: TextAlign.center,
-                                          maxFontSize: 28,
-                                          minFontSize: 15,
-                                        )),
+                                            child: GestureDetector(
+                                               onTap: () {
+                                  currentState.launchInBrowser("https://www.linkedin.com/in/atharva-jagtap112/");
+                                },
+                                              child: AutoSizeText(
+                                                                                        "Let's connect!",
+                                                                                        style: GoogleFonts.exo(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.w700,
+                                              fontSize: 28 *
+                                                  theme.widthRatio *
+                                                  theme.heightRatio,
+                                                                                        ),
+                                                                                        textAlign: TextAlign.center,
+                                                                                        maxFontSize: 28,
+                                                                                        minFontSize: 15,
+                                                                                      ),
+                                            )),
                                       ],
                                     ).animate().fadeIn(
                                         delay: 1.seconds, duration: .7.seconds),

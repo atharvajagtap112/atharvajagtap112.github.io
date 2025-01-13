@@ -127,17 +127,17 @@ class _SkillCardState extends State<SkillCard> {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
         decoration: BoxDecoration(
           color: isHovered 
-              ? widget.skill.colorS.withOpacity(0.2) 
+              ? widget.skill.colors.withOpacity(0.2) 
               : Colors.white.withOpacity(0.05),
           borderRadius: BorderRadius.circular(15),
           border: Border.all(
-            color: widget.skill.colorS.withOpacity(isHovered ? 0.8 : 0.3),
+            color: widget.skill.colors.withOpacity(isHovered ? 0.8 : 0.3),
             width: isHovered ? 2 : 1,
           ),
           boxShadow: isHovered
               ? [
                   BoxShadow(
-                    color: widget.skill.colorS.withOpacity(0.3),
+                    color: widget.skill.colors.withOpacity(0.3),
                     blurRadius: 12,
                     spreadRadius: 2,
                   )
@@ -152,7 +152,7 @@ class _SkillCardState extends State<SkillCard> {
               if (widget.skill.iconPath != null) ...[
                 Icon(
                   Icons.code,
-                  color: widget.skill.colorS,
+                  color: widget.skill.colors,
                   size: 20,
                 ),
                 const SizedBox(width: 10),
@@ -204,17 +204,17 @@ class _LanguageCardState extends State<LanguageCard> {
         padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 15),
         decoration: BoxDecoration(
           color: isHovered 
-              ? widget.language.colorS.withOpacity(0.2) 
+              ? widget.language.colors.withOpacity(0.2) 
               : Colors.white.withOpacity(0.05),
           borderRadius: BorderRadius.circular(15),
           border: Border.all(
-            color: widget.language.colorS.withOpacity(isHovered ? 0.8 : 0.3),
+            color: widget.language.colors.withOpacity(isHovered ? 0.8 : 0.3),
             width: isHovered ? 2 : 1,
           ),
           boxShadow: isHovered
               ? [
                   BoxShadow(
-                    color: widget.language.colorS.withOpacity(0.3),
+                    color: widget.language.colors.withOpacity(0.3),
                     blurRadius: 12,
                     spreadRadius: 2,
                   )
@@ -227,7 +227,7 @@ class _LanguageCardState extends State<LanguageCard> {
             if (widget.language.iconPath != null) ...[
               Icon(
                 Icons.language,
-                color: widget.language.colorS,
+                color: widget.language.colors,
                 size: 20,
               ),
               const SizedBox(width: 10),

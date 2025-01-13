@@ -109,7 +109,7 @@ Future<void> sendEmail() async {
     
   );
   final Uri url= Uri.parse( 'https://mail.google.com/mail/?view=cm&fs=1&to=$gmail');
-    if (!await launchUrl(emailUri)) {
-      throw 'Could not launch $emailUri';
+    if (!await launchUrl(url)) {
+      throw 'Could not launch $url';
     } 
     }

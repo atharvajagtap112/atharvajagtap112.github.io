@@ -21,31 +21,62 @@ class Data {
 
   static List<ProjectModel> projects = [
     ProjectModel(
-      title: 'T Store (ECommerce App)',
+      title: 'T Store ( E-Commerce App )',
       techStack: ['Flutter', 'Firebase', 'Getx', 'Get Storage', ],
       gitHubRepo: 'https://github.com/atharvajagtap112/TStore',
       description: 'T Store is a fully functional e-commerce app built using Flutter, featuring Razorpay integration for secure payments.',
       videoLink: 'https://youtu.be/zS_XR773M0g?si=6yxSOO-HV1xmuRUR',
       imageUrl: 'assets/portfolio_preview.png',
       duration: '2 months',
+      bulletPoints: [
+
+        "Onboarding Screens: Showcased during the first launch for new users.",
+"Authentication: Supports Google sign-in and email/password login using Firebase.",
+"Wishlist and Cart: Products are stored locally using get_storage: ^2.1.1 for quick access.",
+"Dynamic UI: Fully supports both light mode and dark mode.",
+'Secure Payments: Integrated with Razorpay for secure transactions.',
+"Reviews and Ratings: Users can add reviews and upload product images post-delivery.",
+"Responsive Design: Optimized for various screen sizes using Flutter."
+      ]
+    ),
+     ProjectModel(
+      title: 'Fee Tracker App',
+      techStack: ['Flutter', 'Firebase', 'Get Storage', ],
+      gitHubRepo: 'https://github.com/atharvajagtap112/Fee-Tracker-App',
+      description: 'I developed a fee tracker app that is currently being used by a tuition teacher. She uses the app to track student fees, which automatically reset on a specified date and mark all fees as unpaid for the next cycle, making fee management more efficient.',
+      videoLink: '',
+      imageUrl: 'assets/portfolio_preview.png',
+      duration: '2 months',
+      bulletPoints: [ 
+       "I developed a fee tracker app that is currently being used by a tuition teacher.",
+       "She uses the app to track student fees, which automatically reset on a specified date and mark all fees as unpaid for the next cycle, making fee management more efficient."
+      ]
     ),
      ProjectModel(
       title: 'Meals App',
       techStack: ['Flutter', 'Firebase', 'Riverpod', ],
       gitHubRepo: 'https://github.com/atharvajagtap112/meals_app',
       description: 'Created a Flutter app that provides a list of meal recipes, featuring animations, favorite meal options, and custom filters for personalized meal recommendations',
-      videoLink: '',
+      videoLink: 'https://www.linkedin.com/posts/atharva-jagtap112_flutterdev-mobiledevelopment-uxdesign-activity-7233503251290087424-5Mq0?utm_source=share&utm_medium=member_desktop',
       imageUrl: 'assets/portfolio_preview.png',
       duration: '2 months',
+      bulletPoints: ["This app goes beyond just listing meals, offering a rich user experience.",
+"It includes smooth animations that enhance the app's visual appeal.",
+"A customizable drawer has been added for seamless navigation.",
+"The smart filtering system tailors the meal list based on user preferences.",
+"A favoriting feature allows users to save and quickly access their top picks."]
     ),
      ProjectModel(
       title: 'Chat App',
       techStack: ['Flutter', 'Firebase', ],
       gitHubRepo: 'https://github.com/atharvajagtap112/chat_app',
-      description: 'Created a Flutter app that provides a list of meal recipes, featuring animations, favorite meal options, and custom filters for personalized meal recommendations',
+      description: 'Developed a chat application with user authentication using Firebase, enabling, real-time messaging and secure data storage.',
       videoLink: '',
       imageUrl: 'assets/portfolio_preview.png',
       duration: '2 months',
+      bulletPoints: ["Developed a chat application with user authentication using Firebase.",
+"Enabled real-time messaging for seamless communication.",
+"Implemented secure data storage to protect user information."]
     ),
     // Add more projects here
   ];   
@@ -123,9 +154,8 @@ final List<EducationModel> education = [
     startDate: 'June 2023',
     endDate: 'Present',
     bulletPoints: [
-      "Currently pursuing B.Tech in Computer Engineering",
-      "Focusing on core subjects like Data Structures, Algorithms, and Object-Oriented Programming",
-      "Active member of college's technical community",
+      "Currently pursuing B.Tech in Computer Engineering, second year.",
+      
     ],
     logoPath: 'assets/images/dyp_logo.png',  // Add your college logo
     grade: '9.2 CGPA',  // Add your actual grade
@@ -147,9 +177,8 @@ final List<EducationModel> education = [
     startDate: 'June 2022',
     endDate: 'June 2023',
     bulletPoints: [
-      'Completed HSC with focus on Physics, Chemistry, and Mathematics',
-      'Participated in various academic competitions and workshops',
-      'Developed strong foundation in science and mathematics',
+      'Completed HSC with score of 76%',
+      
     ],
     logoPath: 'assets/images/samarth_logo.png',  // Add your college logo
     grade: '85%',  // Add your actual grade
@@ -170,9 +199,8 @@ final List<EducationModel> education = [
     startDate: 'June 2019',
     endDate: 'June 2020',
     bulletPoints: [
-      'Completed SSC with distinction',
-      'Active participation in school activities and events',
-      'Received recognition for academic excellence',
+      'completed SSC with a score of 72%.',
+      
     ],
     logoPath: 'assets/images/priyadarshini_logo.png',  // Add your school logo
     grade: '92%',  // Add your actual grade
@@ -196,8 +224,8 @@ final List<JobExperience> jobExperiences = [
     startDate: 'Sept 2024',
     endDate: 'Present',
     bulletPoints: [
-      "Assisted in Android development activities, fostering collaboration and guiding peers on tools and frameworks.",
-      "Contributed to discussions and knowledge-sharing sessions, enabling efficient project building within the club. ",
+      "Collaboration and guiding peers on tools and frameworks.",
+     
       
     ],
   ),
@@ -206,7 +234,7 @@ final List<JobExperience> jobExperiences = [
     color: Colors.redAccent,
     location: "Pune",
     title: 'Gunner',
-    company: 'Competitive Programmingand Mentorship Club.',
+    company: 'Competitive Programming and Mentorship Club.',
     startDate: 'Sept 2023',
     endDate: 'Present',
     bulletPoints: [
@@ -219,63 +247,71 @@ final List<JobExperience> jobExperiences = [
 ];
 
 List<SkillsModel> skills = [
-  SkillsModel(skillName: "Flutter", colorS: Colors.blue, iconPath: "random"),
+  SkillsModel(skillName: "Flutter", colors: Colors.blue),
   SkillsModel(
     skillName: "Firebase",
-    colorS: Colors.yellow,
+    colors: Colors.yellow,
   ),
   SkillsModel(
     skillName: "Github",
-    colorS: Colors.yellow,
+    colors: Colors.blueGrey,
+  ),
+   SkillsModel(
+    skillName: "Getx",
+    colors: Colors.deepPurple,
+  ),
+   SkillsModel(
+    skillName: "Get Storage",
+    colors: Colors.pinkAccent,
   ),
   SkillsModel(
     skillName: "Dart",
-    colorS: Colors.blue,
+    colors: Colors.blue,
   ),
   SkillsModel(
     skillName: "Provider",
-    colorS: Colors.orange,
+    colors: Colors.orange,
   ),
   SkillsModel(
     skillName: "Riverpod",
-    colorS: Colors.blue,
+    colors: Colors.blue,
   ),
   SkillsModel(
     skillName: "Python",
-    colorS: Colors.yellow,
+    colors: Colors.yellow,
   ),
   SkillsModel(
     skillName: "Java",
-    colorS: Colors.orange,
+    colors: Colors.orange,
   ),
   SkillsModel(
     skillName: "Firebase",
-    colorS: Colors.deepPurple,
+    colors: Colors.deepPurple,
   ),
   SkillsModel(
     skillName: "REST API",
-    colorS: Colors.yellow,
+    colors: Colors.yellow,
   ),
 
    SkillsModel(
     skillName: "C++",
-    colorS: Colors.yellow,
+    colors: Colors.purpleAccent,
   ),
    SkillsModel(
     skillName: "Git",
-    colorS: Colors.black,
+    colors: Colors.black,
   ),
     SkillsModel(
     skillName: "Blender",
-    colorS: Colors.red,
+    colors: Colors.red,
   ),
    SkillsModel(
     skillName: "Figma",
-    colorS: Colors.orange,
+    colors: Colors.orange,
   ),
   SkillsModel(
     skillName: "FLutter Flow",
-    colorS: Colors.purple,
+    colors: Colors.purple,
   ),
   
 ];
@@ -353,23 +389,30 @@ List<SkillsModel> skills = [
    
     title: "Projects",
     assetPath: "assets/icons/project.svg",
-    color: Colors.white,
+    color: const Color(0xFF090E1A),
     screen: const ProjectsScreen()
+  ), AppModel(
+   
+    title: "LeetCode",
+    assetPath: "assets/icons/leetcode.svg",
+    color: Colors.grey[900]!,
+   link: "https://leetcode.com/u/_Heyatharva/"
   ),
 ];
 
 
 
 List<SkillsModel> languages = [
-  SkillsModel(skillName: "Marathi", colorS: Colors.orange),
-  SkillsModel(skillName: "Hindi", colorS: Colors.black),
-  SkillsModel(skillName: "English", colorS: Colors.blueGrey),
+   SkillsModel(skillName: "English", colors: Colors.blueGrey),
+  SkillsModel(skillName: "Marathi", colors: Colors.orange),
+  SkillsModel(skillName: "Hindi", colors: Colors.black),
+ 
 ];
 
  const  String youtubeChannel = "https://www.youtube.com/@DsaWithAJ";
 const  String linkedIn = "https://www.linkedin.com/in/atharva-jagtap112/";
 const  String github = "https://github.com/atharvajagtap112";
-const  String twitter = "https://twitter.com/highcoder__";
+const  String twitter = "https://x.com/heyatharva_";
 
 const  String resumeLink =
     "https://drive.google.com/drive/folders/1xOotBsa7jgXAPO0yqfTWG1wiozO3zUYy?usp=sharing";
