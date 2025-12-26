@@ -51,7 +51,7 @@ class ScreenWrapper extends StatelessWidget {
             ),
           Expanded(
             child: Container(
-              child: childG,
+              child:  childG,
             ),
           ),
         ],

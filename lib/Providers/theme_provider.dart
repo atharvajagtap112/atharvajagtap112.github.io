@@ -1,10 +1,10 @@
 
 import 'package:flutter/material.dart';
-import 'package:portfolio/const/data.dart';
+
 
 class ThemeProvider extends ChangeNotifier {
   late BuildContext context;
   late Size size;
-  late double heightRatio = size.height / baseHeight;
-  late double widthRatio = size.width / baseWidth;
+  late double heightRatio = size.height / 790;
+  late double widthRatio = size.width / 1440;
 }

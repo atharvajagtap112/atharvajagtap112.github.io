@@ -15,11 +15,11 @@ class PhoneHomeScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    CurrentState currentState=Provider.of <CurrentState>( context,listen: false); // these listen: false tells us that whenever there is change in app you dont need to rebuild the entire app
+    CurrentState currentState=Provider.of <CurrentState>( context,listen: true); // these listen: false tells us that whenever there is change in app you dont need to rebuild the entire app
    
     return Container(
                               padding: const EdgeInsets.only(
-                                top: 70, left: 20, right: 20
+                                top: 70, left: 5, right: 5
                               ),
                             
                                
@@ -30,9 +30,9 @@ class PhoneHomeScreen extends StatelessWidget {
                                   children: [ 
                                     ...List.generate(apps.length, (index) => 
                                      Container(
-                                      margin:const EdgeInsets.only( 
-                                          right: 10,
-                                          left: 10, 
+                                      margin: EdgeInsets.only( 
+                                          right: currentState.currentDevice==Devices.ios.iPhone13?14:10,
+                                          left:currentState.currentDevice==Devices.ios.iPhone13?14:10, 
                                           top: 10,
                                           bottom: 20
                                 
@@ -58,12 +58,14 @@ class PhoneHomeScreen extends StatelessWidget {
                                             borderRadius: currentState.currentDevice==Devices.ios.iPhone13? 8: 100,
                                             backgroundColor: Colors.white,
                                             margin: const EdgeInsets.only(bottom: 5),
-                                            width: 45,
-                                            height: 45,
+                                            width: currentState.currentDevice==Devices.ios.iPad?80:55,
+                                            height: currentState.currentDevice==Devices.ios.iPad?80:55,
                                             child: Center(
                                               child: apps[index].assetPath!=null? 
-                                              SvgPicture.asset(apps[index].assetPath!, height: 32, width: 32 )  :  Icon(apps[index].icon,
-                                              size: 26, 
+                                              SvgPicture.asset(apps[index].assetPath!,
+                                               height: currentState.currentDevice==Devices.ios.iPad?55:32, 
+                                               width: currentState.currentDevice==Devices.ios.iPad?55:32 )  :  Icon(apps[index].icon,
+                                              size: 35, 
                                               color: Colors.black,
                                               )
                                               
@@ -72,14 +74,17 @@ class PhoneHomeScreen extends StatelessWidget {
                                           }
                                         ),
                                 
-                                         SizedBox(width: 60, 
+                                         SizedBox(width: 65, 
                                          child:Center(
                                            child: Text(apps[index].title ,
                                             style: GoogleFonts.openSans(
-                                            fontSize: 10,
+                                            fontSize: 12,
+                                            
                                             color: Colors.white,
                                             fontWeight: FontWeight.bold
                                             ),
+                                            overflow: TextOverflow.ellipsis,
+                                            maxLines: 1,
                                              ),
                                          ) ,)
                                 

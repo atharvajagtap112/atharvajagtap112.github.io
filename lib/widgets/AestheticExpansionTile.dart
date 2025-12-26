@@ -231,11 +231,14 @@ class _TechAestheticExpansionTileState extends State<TechAestheticExpansionTile>
                                     const SizedBox(width: 6),
                                     Text(
                                       widget.experience.location,
+                                      overflow: TextOverflow.fade,
+                                      maxLines: 2,
                                       style: GoogleFonts.robotoMono(
                                         fontSize: 14,
+                                        
                                         color: Colors.white.withOpacity(0.7),
                                       ),
-                                      overflow: TextOverflow.fade,
+                                      
                                     ),
                                   ],
                                 ),

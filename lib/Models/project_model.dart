@@ -5,6 +5,7 @@ class ProjectModel {
   final String title;
   final List<String> techStack;
   final String gitHubRepo;
+      
   final String description;
   final List<String> bulletPoints; // Added this
   final String videoLink;
