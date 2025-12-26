@@ -504,6 +504,20 @@ List<SkillsModel> skills = [
     color: Colors.grey[900]!,
    link: "https://www.cloudskillsboost.google/public_profiles/9dc23324-2a17-4c98-a86a-a056bac3d7ac"
   ),
+   AppModel(
+   
+    title: "Play Store",
+    assetPath:"assets/icons/play.svg",
+    color: Colors.grey[900]!,
+   link: "https://play.google.com/store/apps/developer?id=Atharva+Jagtap"
+  ),
+    AppModel(
+   
+    title: "LeetStreak",
+    assetPath:"assets/icons/LeetStreak.svg",
+    color: Colors.grey[900]!,
+   link: "https://play.google.com/store/apps/details?id=com.atharva.leetcode_streak"
+  ),
 ];
 
 

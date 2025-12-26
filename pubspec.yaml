@@ -88,6 +88,9 @@ flutter:
     - assets/images/cloudRed.svg
     - assets/images/cloudyBlue.svg
     - assets/icons/
+    - assets/icons/LeetStreak.svg
+    - assets/icons/LeetStreak.svg
+    - assets/icons/play.svg
     - assets/rive/rain.riv
     - assets/animations/code_animation.json
   
