@@ -35,7 +35,6 @@ dependencies:
   google_fonts: ^6.0.0
   custom_button_builder: ^0.0.4
   provider: ^6.1.2
-  font_awesome_flutter: ^10.5.0
   url_launcher: ^6.1.14
   flutter_animate: ^4.2.0+1
   flutter_svg: ^2.0.7
@@ -52,8 +51,7 @@ dependencies:
   flutter_launcher_icons: ^0.14.2
   firebase_core: ^3.10.0
   cloud_firestore: ^5.6.1
-  liquid_glass_renderer: ^0.1.1-dev.6
-  liquid_glass: ^0.0.2
+  
 
 dev_dependencies:
   flutter_test:

@@ -1,16 +1,17 @@
 import 'package:device_frame/device_frame.dart';
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:portfolio/Models/app_model.dart';
 import 'package:portfolio/Models/colors_model.dart';
 import 'package:portfolio/Models/device_model.dart';
 import 'package:portfolio/Models/education_model.dart';
+import 'package:portfolio/Models/achievement_model.dart';
 import 'package:portfolio/Models/javaFullStackProjectModel.dart';
 import 'package:portfolio/Models/project_model.dart';
 import 'package:portfolio/Models/select_project_model.dart';
 import 'package:portfolio/Models/skill_model.dart';
 import 'package:portfolio/miniProjects/about.dart';
 import 'package:portfolio/miniProjects/education.dart';
+import 'package:portfolio/miniProjects/achievements.dart';
 
 
 import 'package:portfolio/miniProjects/experience.dart';
@@ -31,11 +32,47 @@ class Data {
 
 
    static List<JavaFullStackProjectModel> javaProjects = [
+    JavaFullStackProjectModel(
+  title: "MeetSpace — AI-Powered Video Conferencing Platform",
+  techStack: [
+    "Spring Boot",
+    "React",
+    "LiveKit SFU",
+    "WebRTC",
+    "MySQL",
+    "STOMP WebSocket",
+    "Redux",
+    "Whisper AI",
+    "Gemini AI",
+    "JWT"
+  ],
+
+  gitHubRepoFrontEnd: "https://github.com/atharvajagtap112/Video--Conferencing-Platform-",
+  gitHubRepoBackEnd: "",
+
+  description:
+      "MeetSpace is a full-stack AI-powered video conferencing platform built as a Google Meet/Zoom alternative. It enables secure real-time communication using LiveKit SFU for WebRTC media streaming and STOMP WebSocket for signaling. The platform includes browser-based meeting recording, AI-generated meeting summaries, dual JWT authentication, and collaborative features for seamless online meetings.",
+
+  deploymentLink: "",
+
+  bulletPoints: [
+    "Built a scalable video conferencing platform using LiveKit SFU for WebRTC media streaming and STOMP WebSocket for real-time signaling.",
+    "Implemented browser-based meeting recording with AI-powered post-meeting transcription using Whisper AI and automatic meeting summarization with Gemini AI.",
+    "Developed secure dual JWT authentication for both REST APIs and WebSocket connections to ensure authenticated real-time communication.",
+    "Integrated collaboration features including dynamic video grid, screen sharing, in-meeting chat, hand raise, and participant management.",
+    "Used pessimistic database locking to handle concurrent meeting operations and maintain data consistency.",
+    "Designed meeting history with automatic storage of recordings, transcripts, AI-generated summaries, and participant details for future reference.",
+    "Built a responsive React frontend with Redux for efficient state management and a seamless real-time meeting experience."
+  ],
+
+  videoLink: "",
+  color: const Color(0xFF10B981),
+),
   JavaFullStackProjectModel(
-  title: "IntelliShope (AI E-Commerce Web App)",
-   techStack: [
+  title: "IntelliShopy (AI-Powered E-Commerce Web App)",
+  techStack: [
     // Frontend
-    "React 19",
+    "React",
     "Redux",
     "React Router",
     "Tailwind CSS",
@@ -54,8 +91,15 @@ class Data {
     "Redis",
     "Apache Kafka",
 
-    // AI & Payments
-    "Google Gemini API",
+    // AI / ML
+    "Google Gemini API (Semantic Search)",
+    "Python",
+    "FastAPI",
+    "CLIP (Image Embeddings)",
+    "FAISS (Vector Similarity Search)",
+    "PyTorch",
+
+    // Payments
     "Razorpay",
 
     // Observability & DevOps
@@ -64,31 +108,36 @@ class Data {
     "Docker"
   ],
 
-  gitHubRepoFrontEnd:"https://github.com/atharvajagtap112/IntelliShopy",
+  gitHubRepoFrontEnd: "https://github.com/atharvajagtap112/IntelliShopy",
   gitHubRepoBackEnd: "https://github.com/atharvajagtap112/IntelliShopy",
-  description: 
+
+  description:
     "Production-ready AI-powered e-commerce platform built using a microservices architecture. "
-    "Features AI-driven product search with Gemini API, event-driven order processing using Kafka, "
-    "Redis caching for high performance, secure JWT-based authentication, and end-to-end observability.",
+    "Supports semantic text-based product search using Google Gemini API and image-based visual search "
+    "using CLIP embeddings and FAISS vector similarity. Features event-driven order processing with Kafka, "
+    "Redis caching for high performance, secure JWT-based authentication, and full system observability.",
+
   deploymentLink: "https://intellishopy.vercel.app",
- 
+
   bulletPoints: [
-    "Designed and developed a scalable microservices-based e-commerce platform using Spring Boot and Spring Cloud.",
-    "Implemented AI-powered natural language product search using Google Gemini API.",
-    "Built an event-driven architecture with Apache Kafka for asynchronous order confirmation emails.",
-    "Integrated Redis caching (cache-aside pattern) to reduce database load and improve API latency by ~70%.",
-    "Secured APIs using JWT-based stateless authentication with Spring Security.",
-    "Implemented Razorpay payment gateway with payment verification and callback handling.",
-    "Developed API Gateway with Spring Cloud Gateway and service discovery using Eureka Server.",
-    "Added centralized monitoring using Spring Boot Admin and distributed tracing with Zipkin.",
-    "Containerized backend services using Docker for consistent local and production deployments."
+    "Architected a scalable microservices-based e-commerce platform using Spring Boot, Spring Cloud Gateway, and Eureka service discovery.",
+    "Implemented AI-driven product discovery, combining semantic text search using Gemini and image-based visual search using CLIP and FAISS.",
+    "Designed and deployed a Python-based ML microservice using FastAPI for image embedding generation and vector similarity search.",
+    "Built an event-driven architecture with Apache Kafka for asynchronous order confirmation and email notifications.",
+    "Optimized performance using Redis cache-aside strategy, reducing database latency by approximately 70%.",
+    "Secured backend APIs with JWT-based stateless authentication using Spring Security.",
+    "Integrated Razorpay payment gateway with payment verification and callback handling.",
+    "Enabled centralized monitoring with Spring Boot Admin and distributed tracing using Zipkin.",
+    "Containerized backend and ML services using Docker for consistent local and production deployments."
   ],
-  videoLink: "https://www.linkedin.com/feed/update/urn:li:activity:7346956429271957505/?originTrackingId=aN0oUmhXQUi2a2sLSOR2Kg%3D%3D",
+
+    videoLink: "",
+
   color: const Color(0xFF00D4FF), // Cyan liquid glass
 ),
 
 JavaFullStackProjectModel(
-  title: "Axilink - Wireless Motion-Controlled Mouse & Screen Mirroring App",
+  title: "Axilink — AI-Powered Wireless Motion-Controlled Mouse & Screen Mirroring App",
   techStack: [
     "Flutter",
     "Spring Boot",
@@ -97,29 +146,34 @@ JavaFullStackProjectModel(
     "STOMP",
     "PyAutoGUI",
     "Tkinter",
-    "mss"
+    "mss",
+    "Azure Speech-to-Text",
+    "Azure Computer Vision (Read API)"
   ],
   gitHubRepoFrontEnd: "https://github.com/atharvajagtap112/Axilink",
-
   gitHubRepoBackEnd: "https://github.com/atharvajagtap112/Axilink",
-   
 
+  description:
+      "Axilink is an AI-powered cross-platform system that transforms a smartphone into a wireless desktop controller. It offers two interaction modes: motion-based cursor control using the phone’s gyroscope, and real-time screen mirroring with touch interaction. The platform integrates Azure AI services for voice-based commands and OCR, enabling hands-free control and text extraction from non-selectable desktop content, all optimized for low latency and secure multi-device sessions.",
 
-  description: "A full-stack system that turns a smartphone into a wireless desktop controller, offering two main options: motion-based cursor control and real-time screen mirroring with touch interaction, built for modularity, low-latency, and secure multi-device sessions.",
   deploymentLink: "",
+
   bulletPoints: [
-    "Feature 1 – Motion-Based Cursor Control: Use the phone's gyroscope to move the desktop cursor with natural mouse actions (tap = left click, double tap = double click, hold = right click, swipe = scroll).",
-    "Feature 2 – Screen Mirroring with Touch Control: Real-time mirroring of the desktop screen with adaptive quality, touch-based interaction, and a draggable transparent keyboard for typing.",
-    "Secure Connectivity: Devices connect via QR code scan or manual 4-digit code, each routed to isolated sessions through Spring Boot and STOMP messaging.",
-    "Developed a modular cross-platform system using Flutter frontend, Spring Boot backend (WebSocket/STOMP), and Python desktop client (PyAutoGUI, mss, Tkinter) for smooth, low-latency performance.",
-    "Implemented dynamic JPEG compression for efficient screen streaming and optimized touch responsiveness for both mouse and keyboard interactions."
+    "Motion Control Mode: Hands-free desktop navigation using smartphone gyroscope with natural mouse actions (tap = left click, double tap = double click, hold = right click, swipe = scroll), plus a dedicated keyboard for typing.",
+    "Screen Mirroring Mode: Real-time desktop screen streaming to mobile with adaptive quality, precise touch interaction, and a draggable transparent on-screen keyboard that does not block content.",
+    "AI Voice Control: Integrated Azure Speech-to-Text to execute desktop commands such as click, scroll, type, backspace, enter, and navigation through voice input.",
+    "AI Text Extraction (OCR): Uses Azure Computer Vision (Read API) to extract and copy text from screenshots, PDFs, images, and non-selectable UI elements during screen mirroring.",
+    "Secure Session-Based Connectivity: Device pairing via QR code or 4-digit code, with each session isolated using Spring Boot and STOMP-based WebSocket topics.",
+    "Built a modular architecture using Flutter (mobile), Spring Boot (backend relay), and Python (desktop client) to ensure low-latency, real-time synchronization across devices.",
+    "Optimized screen streaming with dynamic JPEG compression and efficient input handling for smooth cursor movement, touch clicks, scrolling, and keyboard input."
   ],
-  videoLink: "https://www.youtube.com/watch?v=ZEW6J93Af1g",
+
+  videoLink: "https://www.youtube.com/watch?v=jjw0VxjGHvM",
   color: const Color(0xFF6C63FF), // Violet-blue tech vibe
 ),
 
 
-JavaFullStackProjectModel(
+JavaFullStackProjectModel( 
   title: "Drive Clone",
   techStack: ["Spring Boot", "React", "MySQL", "REST API", "Multipart"],
   gitHubRepoFrontEnd: "https://github.com/atharvajagtap112/Drive-FE",
@@ -336,6 +390,18 @@ final List<EducationModel> education = [
 ];
 
 final List<JobExperience> jobExperiences = [
+  JobExperience(
+  color: Colors.blue,
+  location: "Remote",
+  title: "Full Stack Developer Intern",
+  company: "Binex Solutions",
+  startDate: "Feb 2026",
+  endDate: "Present",
+  bulletPoints: [
+    "Developing cross platform mobile and web applications using React Native, React, and Next.js.",
+    "Integrating AI powered features and backend services to enhance application functionality and user experience.",
+  ],
+),
    JobExperience(
     color: Colors.green,
     location: "Remote-BLR",
@@ -379,6 +445,29 @@ final List<JobExperience> jobExperiences = [
     ],
   ),
  
+];
+
+final List<AchievementModel> achievements = [
+  AchievementModel(
+    title: "Winner, InnovateX Hackathon",
+    date: "March 2026",
+    description: "Secured first place at InnovateX Hackathon, showcasing innovative problem-solving and technical excellence with a groundbreaking project.",
+    color: const Color(0xFFFFB700),
+    prize: "Prize: ₹25,000",
+  ),
+  AchievementModel(
+    title: "First Prize Winner, TechSprint Hackathon",
+    date: "Jan 2026",
+    description: "Won first prize at TechSprint Hackathon organized by Google Developer Groups, demonstrating exceptional coding skills and creativity.",
+    color: const Color(0xFF4285F4),
+    prize: "Prize: Recognition & Opportunity",
+  ),
+  AchievementModel(
+    title: "3rd Rank in Project-Based Competition",
+    date: "April 2025",
+    description: "Achieved 3rd rank in a competitive project-based competition during second year, showcasing strong technical implementation and project management skills.",
+    color: const Color(0xFFEA4335),
+  ),
 ];
 
 List<SkillsModel> skills = [
@@ -451,14 +540,20 @@ List<SkillsModel> skills = [
   AppModel(
       title: "Experience",
       color :const Color(0xFF110B2B),
-      icon: FontAwesomeIcons.idBadge,
+      icon: Icons.badge,
       screen: const Experience()
       ),
   AppModel(
     title: "Education",
     color: Colors.white,
-    icon: FontAwesomeIcons.edge,
+    icon: Icons.school,
    screen: const Education(),
+  ),
+  AppModel(
+    title: "Achievements",
+    color: const Color(0xFFFFB700),
+    assetPath: "assets/icons/achievement.svg",
+    screen: const Achievements(),
   ),
   AppModel(
 
