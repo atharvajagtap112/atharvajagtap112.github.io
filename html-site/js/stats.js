@@ -38,14 +38,17 @@ function currentStreak(cal) {
   return s;
 }
 
+/** Third-party API values end up in innerHTML: only ever let numbers through. */
+const num = v => (Number.isFinite(+v) ? +v : 0);
+
 export async function leetStats() {
   const j = await leetProfile();
   if (!j || j.totalSolved == null) return null;
   const cal = j.submissionCalendar || {};
   return {
-    totalSolved: j.totalSolved, easySolved: j.easySolved || 0, totalEasy: j.totalEasy || 0,
-    mediumSolved: j.mediumSolved || 0, totalMedium: j.totalMedium || 0,
-    hardSolved: j.hardSolved || 0, totalHard: j.totalHard || 0, ranking: j.ranking || 0,
+    totalSolved: num(j.totalSolved), easySolved: num(j.easySolved), totalEasy: num(j.totalEasy),
+    mediumSolved: num(j.mediumSolved), totalMedium: num(j.totalMedium),
+    hardSolved: num(j.hardSolved), totalHard: num(j.totalHard), ranking: num(j.ranking),
     currentStreak: currentStreak(cal),
     activeDays: Object.values(cal).filter(c => c > 0).length,
   };
@@ -58,10 +61,10 @@ export async function githubStats() {
     const res = await fetch(`https://github-contributions-api.jogruber.de/v4/${GITHUB_USER}?y=last`);
     if (!res.ok) return null;
     const j = await res.json();
-    const days = j.contributions.map(c => ({ date: new Date(c.date + 'T00:00:00'), count: c.count, level: c.level }))
+    const days = j.contributions.map(c => ({ date: new Date(c.date + 'T00:00:00'), count: num(c.count), level: num(c.level) }))
       .sort((a, b) => a.date - b.date);
     const total = (j.total && j.total.lastYear) ?? days.reduce((s, d) => s + d.count, 0);
     const p = await profileP;
-    return { publicRepos: p ? p.public_repos : 0, followers: p ? p.followers : 0, totalContributions: total, days };
+    return { publicRepos: num(p && p.public_repos), followers: num(p && p.followers), totalContributions: num(total), days };
   } catch { return null; }
 }
