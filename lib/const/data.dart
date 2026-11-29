@@ -14,8 +14,10 @@ import 'package:portfolio/miniProjects/education.dart';
 import 'package:portfolio/miniProjects/achievements.dart';
 
 
+import 'package:portfolio/miniProjects/dev_stats.dart';
 import 'package:portfolio/miniProjects/experience.dart';
 import 'package:portfolio/miniProjects/javaProject.dart';
+import 'package:portfolio/miniProjects/terminal.dart';
 import 'package:portfolio/miniProjects/project.dart';
 import 'package:portfolio/miniProjects/skills.dart';
 import 'package:portfolio/models/experience_model.dart';
@@ -263,8 +265,8 @@ JavaFullStackProjectModel(
 
  static List<ColorModel> colorPalette = [
   ColorModel(
-    svgPath: "assets/images/cloudRed.svg",
     color: Colors.yellowAccent,
+    darkSky: false,
     gradient: const LinearGradient(
       begin: Alignment.bottomLeft,
       // transform: Grad,
@@ -273,7 +275,6 @@ JavaFullStackProjectModel(
     ),
   ),
   ColorModel(
-    svgPath: "assets/images/cloudyBlue.svg",
     color: Colors.blue,
     gradient: const LinearGradient(
       begin: Alignment.topLeft,
@@ -281,7 +282,6 @@ JavaFullStackProjectModel(
     ),
   ),
   ColorModel(
-      svgPath: "assets/images/cloudyBlue.svg",
       color: const Color(0xff00d6ca),
       gradient: const LinearGradient(
         colors: [Color(0xff00ebd5), Color(0xff293474)],
@@ -290,8 +290,8 @@ JavaFullStackProjectModel(
         end: Alignment.topLeft,
       )),
   ColorModel(
-    svgPath: "assets/images/cloudyBlue.svg",
     color: const Color(0xff123cd1),
+    darkSky: false,
     gradient: const LinearGradient(
       begin: Alignment.topLeft,
       end: Alignment(-0.31, 0.95),
@@ -299,7 +299,6 @@ JavaFullStackProjectModel(
     ),
   ),
   ColorModel(
-    svgPath: "assets/images/cloudyBlue.svg",
     color: Colors.purple,
     gradient: const LinearGradient(
       colors: [Color(0xffc95edb), Colors.black12],
@@ -309,7 +308,6 @@ JavaFullStackProjectModel(
     ),
   ),
   ColorModel(
-    svgPath: "assets/images/cloudyBlue.svg",
     color: const Color(0xfff35a32),
     gradient: const LinearGradient(
       begin: Alignment.bottomLeft,
@@ -398,7 +396,7 @@ final List<JobExperience> jobExperiences = [
   startDate: "Feb 2026",
   endDate: "Present",
   bulletPoints: [
-    "Developing cross platform mobile and web applications using React Native, React, and Next.js.",
+    "Developing cross platform mobile and web applications using React Native and React.",
     "Integrating AI powered features and backend services to enhance application functionality and user experience.",
   ],
 ),
@@ -447,58 +445,72 @@ final List<JobExperience> jobExperiences = [
  
 ];
 
-final List<AchievementModel> achievements = [
+const List<AchievementModel> achievements = [
   AchievementModel(
-    title: "Winner, InnovateX Hackathon",
+    title: "InnovateX Hackathon",
     date: "March 2026",
-    description: "Secured first place at InnovateX Hackathon, showcasing innovative problem-solving and technical excellence with a groundbreaking project.",
-    color: const Color(0xFFFFB700),
-    prize: "Prize: ₹25,000",
+    rank: 1,
+    project: "Axilink",
+    description:
+        "Axilink again, taken back out for a different brief — the same smartphone-controlled desktop, approached from a new angle.",
+    prize: "₹25,000",
   ),
   AchievementModel(
-    title: "First Prize Winner, TechSprint Hackathon",
+    title: "TechSprint Hackathon",
     date: "Jan 2026",
-    description: "Won first prize at TechSprint Hackathon organized by Google Developer Groups, demonstrating exceptional coding skills and creativity.",
-    color: const Color(0xFF4285F4),
-    prize: "Prize: Recognition & Opportunity",
+    rank: 1,
+    org: "Google Developer Groups",
+    project: "Axilink",
+    description:
+        "A desktop you drive from your phone, with interactive screen mirroring between the two.",
   ),
   AchievementModel(
-    title: "3rd Rank in Project-Based Competition",
+    title: "Project-Based Competition",
     date: "April 2025",
-    description: "Achieved 3rd rank in a competitive project-based competition during second year, showcasing strong technical implementation and project management skills.",
-    color: const Color(0xFFEA4335),
+    rank: 3,
+    project: "Campus Connect",
+    description:
+        "One app for every club's events on campus, plus college news and anonymous student chat.",
   ),
 ];
 
-List<SkillsModel> skills = [
-  SkillsModel(skillName: "Flutter", colors: Colors.blue),
-  SkillsModel(skillName: "Firebase", colors: Colors.orange),
-  SkillsModel(skillName: "MySQL", colors: Colors.teal),
-  SkillsModel(skillName: "Spring Boot", colors: Colors.green),
-  SkillsModel(skillName: "React", colors: Colors.pink),
-  SkillsModel(skillName: "JWT", colors: Colors.cyan),
-  SkillsModel(skillName: "Spring Security", colors: Colors.purple),
-  SkillsModel(skillName: "Swagger", colors: Colors.red),
-  SkillsModel(skillName: "Microservices", colors: Colors.indigo),
-  SkillsModel(skillName: "Junit", colors: Colors.deepOrange),
-  SkillsModel(skillName: "Mockito", colors: Colors.blueGrey),
-  SkillsModel(skillName: "Spring", colors: Colors.brown),
-  SkillsModel(skillName: "Docker", colors: Colors.lightBlue),
-  SkillsModel(skillName: "Kafka", colors: Colors.deepPurple),
-  SkillsModel(skillName: "Github", colors: Colors.amber),
-  SkillsModel(skillName: "Getx", colors: Colors.lime),
-  SkillsModel(skillName: "Get Storage", colors: Colors.pinkAccent),
-  SkillsModel(skillName: "Dart", colors: Colors.lightGreen),
-  SkillsModel(skillName: "Provider", colors: Colors.cyanAccent),
-  SkillsModel(skillName: "Riverpod", colors: Colors.deepOrangeAccent),
-  SkillsModel(skillName: "Python", colors: Colors.greenAccent),
-  SkillsModel(skillName: "Java", colors: Colors.indigoAccent),
-  SkillsModel(skillName: "REST API", colors: Colors.orangeAccent),
-  SkillsModel(skillName: "C++", colors: Colors.redAccent),
-  SkillsModel(skillName: "Git", colors: Colors.black),
-  SkillsModel(skillName: "Blender", colors: Colors.purpleAccent),
-  SkillsModel(skillName: "Figma", colors: Colors.blueAccent),
-  SkillsModel(skillName: "FLutter Flow", colors: Colors.tealAccent),
+// Tier 1 = "primarily using…" from the bio, backed by project counts.
+// Tier 2 = "hands-on experience with…" plus what recurs across projects.
+// Tier 3 = shipped with, but not a specialism.
+const List<SkillsModel> skills = [
+  // ── tier 1 ──────────────────────────────────────────────────────────────
+  SkillsModel(skillName: "Flutter", tier: 1, group: "client"),
+  SkillsModel(skillName: "Dart", tier: 1, group: "client"),
+  SkillsModel(skillName: "Java", tier: 1, group: "server"),
+  SkillsModel(skillName: "Spring Boot", tier: 1, group: "server"),
+  SkillsModel(skillName: "React", tier: 1, group: "client"),
+  SkillsModel(skillName: "Microservices", tier: 1, group: "server"),
+
+  // ── tier 2 ──────────────────────────────────────────────────────────────
+  SkillsModel(skillName: "Spring Security", tier: 2, group: "server"),
+  SkillsModel(skillName: "REST API", tier: 2, group: "server"),
+  SkillsModel(skillName: "JWT", tier: 2, group: "server"),
+  SkillsModel(skillName: "MySQL", tier: 2, group: "data"),
+  SkillsModel(skillName: "Firebase", tier: 2, group: "data"),
+  SkillsModel(skillName: "Kafka", tier: 2, group: "data"),
+  SkillsModel(skillName: "Docker", tier: 2, group: "tooling"),
+  SkillsModel(skillName: "Riverpod", tier: 2, group: "client"),
+  SkillsModel(skillName: "Python", tier: 2, group: "languages"),
+
+  // ── tier 3 ──────────────────────────────────────────────────────────────
+  SkillsModel(skillName: "Provider", tier: 3, group: "client"),
+  SkillsModel(skillName: "GetX", tier: 3, group: "client"),
+  SkillsModel(skillName: "Get Storage", tier: 3, group: "client"),
+  SkillsModel(skillName: "FlutterFlow", tier: 3, group: "client"),
+  SkillsModel(skillName: "Spring", tier: 3, group: "server"),
+  SkillsModel(skillName: "Junit", tier: 3, group: "tooling"),
+  SkillsModel(skillName: "Mockito", tier: 3, group: "tooling"),
+  SkillsModel(skillName: "Swagger", tier: 3, group: "tooling"),
+  SkillsModel(skillName: "Git", tier: 3, group: "tooling"),
+  SkillsModel(skillName: "Github", tier: 3, group: "tooling"),
+  SkillsModel(skillName: "C++", tier: 3, group: "languages"),
+  SkillsModel(skillName: "Figma", tier: 3, group: "design"),
+  SkillsModel(skillName: "Blender", tier: 3, group: "design"),
 ];
 
 
@@ -507,7 +519,7 @@ List<SkillsModel> skills = [
  final  List<AppModel> apps = [
   AppModel(
       title: "About",
-      color: const Color(0xFF0A1930),
+      color: const Color(0xFF0B0B10),
       icon: Icons.person,
       screen: const About()
       ),
@@ -551,9 +563,21 @@ List<SkillsModel> skills = [
   ),
   AppModel(
     title: "Achievements",
-    color: const Color(0xFFFFB700),
+    color: const Color(0xFF101014),
     assetPath: "assets/icons/achievement.svg",
     screen: const Achievements(),
+  ),
+  AppModel(
+    title: "Terminal",
+    color: const Color(0xFF0D1117),
+    icon: Icons.terminal,
+    screen: const TerminalApp(),
+  ),
+  AppModel(
+    title: "Dev Stats",
+    color: const Color(0xFF0D1117),
+    icon: Icons.insights,
+    screen: const DevStatsApp(),
   ),
   AppModel(
 
@@ -617,11 +641,10 @@ List<SkillsModel> skills = [
 
 
 
-List<SkillsModel> languages = [
-   SkillsModel(skillName: "English", colors: Colors.blueGrey),
-  SkillsModel(skillName: "Marathi", colors: Colors.orange),
-  SkillsModel(skillName: "Hindi", colors: Colors.black),
- 
+const List<SkillsModel> languages = [
+  SkillsModel(skillName: "English"),
+  SkillsModel(skillName: "Marathi"),
+  SkillsModel(skillName: "Hindi"),
 ];
 
  const  String youtubeChannel = "https://www.youtube.com/@DsaWithAJ";
@@ -633,7 +656,7 @@ const  String resumeLink =
     "https://drive.google.com/drive/folders/1xOotBsa7jgXAPO0yqfTWG1wiozO3zUYy?usp=sharing";
 const  String email = "atharvacjagtap2005@gmail.com";
  const String introduction =
-"Hi, I’m Atharva Jagtap, a second-year Computer Science student. My passion for tech began in childhood, driving me to pursue engineering. In my first year, I built a strong foundation in DSA, solving 200+ LeetCode problems. In my second year, I ventured into Android development with Flutter, creating projects like an e-commerce app integrated with Razorpay. Over time, I transitioned into full-stack development, working with technologies like Spring Boot, React, Spring Security, and Microservices to build scalable web applications. Beyond coding, I enjoy drawing, photography, and gaming. For me, tech is more than a career—it's a way to create, solve, and innovate.";
+"Hi, I'm Atharva Jagtap, a final-year Computer Engineering student at D.Y. Patil College of Engineering, Pune, with a CGPA of 8.9. I've always been passionate about technology, and that curiosity led me to start building projects and solving coding problems early in my engineering journey.I enjoy working across the full stack, primarily using Java, Spring Boot, React, Flutter, and microservices. I also have hands-on experience with technologies like Kafka, Redis, Docker, Spring Security, and AI integrations. Alongside development, I've solved 500+ LeetCode problems and currently have a LeetCode rating of around 1495, which has helped me build strong problem-solving skills.I've completed internships as an App Developer at Wolfpack Intelligence and currently work as a Full Stack Developer Intern at Binex Solutions, where I develop AI-powered web and mobile applications using React, Next.js, React Native, and backend services.Some of my favorite projects include IntelliShopy, an AI-powered e-commerce platform built on a microservices architecture, MeetSpace, a Google Meet-like video conferencing platform with WebRTC and AI-powered meeting summaries, and Axilink, a smartphone-controlled desktop system with real-time screen mirroring and offline AI features.Outside academics, I'm the Android Lead at Google Developer Group on Campus, where I mentor students and organize Android development activities. I've also won first place at InnovateX Hackathon and TechSprint Hackathon by GDG, which were great experiences in building products under time constraints.Apart from coding, I enjoy drawing, photography, and exploring new technologies. I genuinely enjoy building products that solve real-world problems, and that's what motivates me to keep learning and improving every day.";
 
 
 

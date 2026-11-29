@@ -1,390 +1,321 @@
-import 'dart:math' as math;
+import 'dart:math';
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
-import 'package:portfolio/Providers/current_state.dart';
-import 'package:portfolio/const/data.dart';
-
-import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
-
-import 'package:flutter/material.dart';
+import 'package:flutter_animate/flutter_animate.dart';
+import 'package:google_fonts/google_fonts.dart';
 import 'package:portfolio/Providers/current_state.dart';
 import 'package:portfolio/const/data.dart';
 import 'package:provider/provider.dart';
-import 'dart:ui';
-import 'dart:math' as math;
 
-import 'package:flutter/material.dart';
-import 'package:portfolio/Providers/current_state.dart';
-import 'package:portfolio/const/data.dart';
-import 'package:provider/provider.dart';
-import 'dart:ui';
-import 'dart:math' as math;
-
-class Selectoptionscreen extends StatefulWidget {
+/// Project-category chooser: two full-height hero cards (Flutter / Java),
+/// each with its own accent, a slow drifting glow and an editorial count.
+/// Calm-premium — same glass language as the project cards, no beams/particles.
+class Selectoptionscreen extends StatelessWidget {
   const Selectoptionscreen({super.key});
 
   @override
-  State<Selectoptionscreen> createState() => _SelectoptionscreenState();
+  Widget build(BuildContext context) {
+    final currentState = Provider.of<CurrentState>(context, listen: false);
+    final categories = Data.selectProjectList;
+
+    void open(int i) {
+      currentState.title = categories[i].projectName;
+      currentState.appbarColor(const Color(0xFF0A0E17));
+      currentState.changeScreen(categories[i].screen, false);
+    }
+
+    return Scaffold(
+      backgroundColor: const Color(0xFF0A0E17),
+      body: DecoratedBox(
+        decoration: const BoxDecoration(
+          gradient: LinearGradient(
+            begin: Alignment.topCenter,
+            end: Alignment.bottomCenter,
+            colors: [Color(0xFF10151F), Color(0xFF0A0E17)],
+          ),
+        ),
+        child: SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(16, 14, 16, 18),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Two tracks. Pick one.',
+                  style: GoogleFonts.poppins(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
+                ).animate().fadeIn(duration: 400.ms).moveY(begin: 10, end: 0),
+                const SizedBox(height: 2),
+                Text(
+                  'Explore what I build across mobile and the full stack.',
+                  style: GoogleFonts.inter(
+                    fontSize: 12.5,
+                    height: 1.4,
+                    color: Colors.white.withOpacity(0.6),
+                  ),
+                ).animate().fadeIn(delay: 80.ms, duration: 400.ms),
+                const SizedBox(height: 16),
+                Expanded(
+                  child: _CategoryCard(
+                    index: 0,
+                    title: 'Flutter Projects',
+                    subtitle: 'Cross-platform mobile apps, shipped to the Play Store.',
+                    count: Data.projects.length,
+                    accent: const Color(0xFF13B9FD),
+                    icon: Icons.phone_iphone_rounded,
+                    tech: const ['Flutter', 'Firebase', 'Dart'],
+                    onTap: () => open(0),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Expanded(
+                  child: _CategoryCard(
+                    index: 1,
+                    title: 'Java Full Stack',
+                    subtitle: 'AI-powered systems, microservices & real-time platforms.',
+                    count: Data.javaProjects.length,
+                    accent: const Color(0xFF34D399),
+                    icon: Icons.dns_rounded,
+                    tech: const ['Spring Boot', 'React', 'Microservices'],
+                    onTap: () => open(1),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 }
 
-class _SelectoptionscreenState extends State<Selectoptionscreen>
-    with TickerProviderStateMixin {
-  bool showPopup = false;
-  late AnimationController _backgroundController;
-  late AnimationController _popupController;
-  late AnimationController _fadeController;
-  late Animation<double> _scaleAnimation;
-  late Animation<double> _fadeAnimation;
-  late Animation<Offset> _slideAnimation;
+class _CategoryCard extends StatefulWidget {
+  const _CategoryCard({
+    required this.index,
+    required this.title,
+    required this.subtitle,
+    required this.count,
+    required this.accent,
+    required this.icon,
+    required this.tech,
+    required this.onTap,
+  });
+
+  final int index;
+  final String title;
+  final String subtitle;
+  final int count;
+  final Color accent;
+  final IconData icon;
+  final List<String> tech;
+  final VoidCallback onTap;
+
+  @override
+  State<_CategoryCard> createState() => _CategoryCardState();
+}
+
+class _CategoryCardState extends State<_CategoryCard>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _drift;
+  bool _pressed = false;
 
   @override
   void initState() {
     super.initState();
-    
-    // Initialize animation controllers
-    _backgroundController = AnimationController(
-      duration: const Duration(seconds: 20),
+    _drift = AnimationController(
       vsync: this,
+      duration: const Duration(seconds: 18),
     )..repeat();
-    
-    _popupController = AnimationController(
-      duration: const Duration(milliseconds: 600),
-      vsync: this,
-    );
-    
-    _fadeController = AnimationController(
-      duration: const Duration(milliseconds: 400),
-      vsync: this,
-    );
-
-    // Setup animations
-    _scaleAnimation = Tween<double>(
-      begin: 0.7,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _popupController,
-      curve: Curves.elasticOut,
-    ));
-
-    _fadeAnimation = Tween<double>(
-      begin: 0.0,
-      end: 1.0,
-    ).animate(CurvedAnimation(
-      parent: _fadeController,
-      curve: Curves.easeInOut,
-    ));
-
-    _slideAnimation = Tween<Offset>(
-      begin: const Offset(0, 1),
-      end: Offset.zero,
-    ).animate(CurvedAnimation(
-      parent: _popupController,
-      curve: Curves.elasticOut,
-    ));
-
-    // Show popup after screen loads
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      _showPopup();
-    });
-  }
-
-  void _showPopup() {
-    setState(() {
-      showPopup = true;
-    });
-    _fadeController.forward();
-    _popupController.forward();
-  }
-
-  void _hidePopup() {
-    _popupController.reverse().then((_) {
-      _fadeController.reverse().then((_) {
-        setState(() {
-          showPopup = false;
-        });
-      });
-    });
   }
 
   @override
   void dispose() {
-    _backgroundController.dispose();
-    _popupController.dispose();
-    _fadeController.dispose();
+    _drift.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<CurrentState>(
-      builder: (context, currentState, _) => Scaffold(
-        extendBodyBehindAppBar: true,
+    final accent = widget.accent;
 
-        body: Stack(
-          children: [
-            // Animated background
-            _buildAnimatedBackground(),
-
-            // Glassmorphism popup
-            if (showPopup) _buildGlassmorphismPopup(currentState),
-          ],
-        ),
-      ),
-    );
-  }
-
-  Widget _buildAnimatedBackground() {
-    return Container(
-      width: double.infinity,
-      height: double.infinity,
-      child: AnimatedBuilder(
-        animation: _backgroundController,
-        builder: (context, child) {
-          return CustomPaint(
-            painter: BackgroundPainter(_backgroundController.value),
-            size: Size.infinite,
-          );
-        },
-      ),
-    );
-  }
-
-  Widget _buildMainContent() {
-    return Container(); // Removed main content since we're showing popup directly
-  }
-
-  Widget _buildGlassButton() {
-    return Container(); // Removed since we're showing popup directly
-  }
-
-  Widget _buildGlassmorphismPopup(CurrentState currentState) {
-    return FadeTransition(
-      opacity: _fadeAnimation,
-      child: Container(
-        width: double.infinity,
-        height: double.infinity,
-        color: Colors.black.withOpacity(0.5),
-        child: Center(
-          child: SlideTransition(
-            position: _slideAnimation,
-            child: ScaleTransition(
-              scale: _scaleAnimation,
-              child: Container(
-                margin: const EdgeInsets.all(20),
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(25),
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-                    child: Container(
-                      padding: const EdgeInsets.all(24),
-                      decoration: BoxDecoration(
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [
-                            const Color(0xFF2a2a3e).withOpacity(0.8),
-                            const Color(0xFF1e1e2e).withOpacity(0.9),
-                          ],
-                        ),
-                        borderRadius: BorderRadius.circular(25),
-                        border: Border.all(
-                          color: Colors.white.withOpacity(0.1),
-                          width: 1.5,
-                        ),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.black.withOpacity(0.3),
-                            blurRadius: 30,
-                            spreadRadius: 0,
-                            offset: const Offset(0, 15),
+    final card = GestureDetector(
+      onTapDown: (_) => setState(() => _pressed = true),
+      onTapUp: (_) => setState(() => _pressed = false),
+      onTapCancel: () => setState(() => _pressed = false),
+      onTap: widget.onTap,
+      child: AnimatedScale(
+        scale: _pressed ? 0.98 : 1,
+        duration: const Duration(milliseconds: 150),
+        curve: Curves.easeOut,
+        child: RepaintBoundary(
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(26),
+            child: Stack(
+              children: [
+                // Isolated frosted base.
+                Positioned.fill(
+                  child: RepaintBoundary(
+                    child: BackdropFilter(
+                      filter: ImageFilter.blur(sigmaX: 6, sigmaY: 6),
+                      child: const SizedBox.expand(),
+                    ),
+                  ),
+                ),
+                // Accent-tinted glass + slow drifting glow.
+                Positioned.fill(
+                  child: RepaintBoundary(
+                    child: AnimatedBuilder(
+                      animation: _drift,
+                      builder: (context, _) {
+                        final t = _drift.value * 2 * pi;
+                        return DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.topLeft,
+                              end: Alignment.bottomRight,
+                              colors: [
+                                accent.withOpacity(0.18),
+                                Colors.white.withOpacity(0.03),
+                              ],
+                            ),
+                          ),
+                          child: DecoratedBox(
+                            decoration: BoxDecoration(
+                              gradient: RadialGradient(
+                                center: Alignment(sin(t) * 0.8, cos(t * 0.8) * 0.8),
+                                radius: 1.1,
+                                colors: [
+                                  accent.withOpacity(0.22),
+                                  accent.withOpacity(0.0),
+                                ],
+                              ),
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ),
+                ),
+                // Hairline edge.
+                Positioned.fill(
+                  child: DecoratedBox(
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(26),
+                      border: Border.all(color: accent.withOpacity(0.35)),
+                    ),
+                  ),
+                ),
+                // Content.
+                Padding(
+                  padding: const EdgeInsets.all(20),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(11),
+                            decoration: BoxDecoration(
+                              color: accent.withOpacity(0.2),
+                              borderRadius: BorderRadius.circular(15),
+                              border: Border.all(color: accent.withOpacity(0.35)),
+                            ),
+                            child: Icon(widget.icon, color: Colors.white, size: 24),
+                          ),
+                          const Spacer(),
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(
+                                widget.count.toString().padLeft(2, '0'),
+                                style: GoogleFonts.poppins(
+                                  fontSize: 44,
+                                  height: 1,
+                                  fontWeight: FontWeight.w700,
+                                  color: accent.withOpacity(0.9),
+                                ),
+                              ),
+                              Text(
+                                'PROJECTS',
+                                style: GoogleFonts.inter(
+                                  fontSize: 9,
+                                  letterSpacing: 2,
+                                  fontWeight: FontWeight.w600,
+                                  color: Colors.white.withOpacity(0.55),
+                                ),
+                              ),
+                            ],
                           ),
                         ],
                       ),
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
+                      const Spacer(),
+                      Text(
+                        widget.title,
+                        style: GoogleFonts.poppins(
+                          fontSize: 23,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                          height: 1.1,
+                        ),
+                      ),
+                      const SizedBox(height: 6),
+                      Text(
+                        widget.subtitle,
+                        style: GoogleFonts.inter(
+                          fontSize: 13,
+                          height: 1.45,
+                          color: Colors.white.withOpacity(0.72),
+                        ),
+                      ),
+                      const SizedBox(height: 14),
+                      Wrap(
+                        spacing: 7,
+                        runSpacing: 7,
                         children: [
-                          _buildPopupHeader(),
-                          const SizedBox(height: 24),
-                          _buildProjectList(currentState),
-                          const SizedBox(height: 20),
-                          _buildPopupFooter(),
+                          for (final t in widget.tech)
+                            Container(
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 10, vertical: 5),
+                              decoration: BoxDecoration(
+                                color: Colors.white.withOpacity(0.08),
+                                borderRadius: BorderRadius.circular(20),
+                                border:
+                                    Border.all(color: Colors.white.withOpacity(0.12)),
+                              ),
+                              child: Text(
+                                t,
+                                style: GoogleFonts.inter(
+                                  fontSize: 11.5,
+                                  color: Colors.white.withOpacity(0.85),
+                                  fontWeight: FontWeight.w500,
+                                ),
+                              ),
+                            ),
                         ],
                       ),
-                    ),
+                      const SizedBox(height: 16),
+                      Row(
+                        children: [
+                          Text(
+                            'Explore',
+                            style: GoogleFonts.inter(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w600,
+                              color: accent,
+                            ),
+                          ),
+                          const SizedBox(width: 6),
+                          Icon(Icons.arrow_forward_rounded,
+                              size: 17, color: accent),
+                        ],
+                      ),
+                    ],
                   ),
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget _buildPopupHeader() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            const Text(
-              'Project Categories',
-              style: TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-                color: Colors.white,
-                letterSpacing: 1,
-              ),
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'Choose your path',
-              style: TextStyle(
-                fontSize: 14,
-                color: Colors.grey.shade400,
-                letterSpacing: 0.5,
-              ),
-            ),
-          ],
-        ),
-        GestureDetector(
-          onTap: _hidePopup,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(12),
-            child: BackdropFilter(
-              filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-              child: Container(
-                padding: const EdgeInsets.all(8),
-                decoration: BoxDecoration(
-                  color: const Color(0xFF2a2a3e).withOpacity(0.6),
-                  borderRadius: BorderRadius.circular(12),
-                  border: Border.all(
-                    color: Colors.white.withOpacity(0.1),
-                    width: 1,
-                  ),
-                ),
-                child: Icon(
-                  Icons.close_rounded,
-                  color: Colors.grey.shade300,
-                  size: 20,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildProjectList(CurrentState currentState) {
-    return Column(
-      children: Data.selectProjectList.asMap().entries.map((entry) {
-        int index = entry.key;
-        var project = entry.value;
-        
-        return TweenAnimationBuilder<double>(
-          duration: Duration(milliseconds: 600 + (index * 100)),
-          tween: Tween(begin: 0.0, end: 1.0),
-          builder: (context, value, child) {
-            return Transform.translate(
-              offset: Offset(0, 50 * (1 - value)),
-              child: Opacity(
-                opacity: value,
-                child: Container(
-                  margin: const EdgeInsets.only(bottom: 12),
-                  child: _buildProjectButton(project, currentState),
-                ),
-              ),
-            );
-          },
-        );
-      }).toList(),
-    );
-  }
-
-  Widget _buildProjectButton(project, CurrentState currentState) {
-    return GestureDetector(
-      onTap: () {
-        _hidePopup();
-        currentState.changeScreen(project.screen, false);
-        currentState.appbarColor(Colors.black);
-      },
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(16),
-        child: BackdropFilter(
-          filter: ImageFilter.blur(sigmaX: 10, sigmaY: 10),
-          child: Container(
-            width: double.infinity,
-            padding: const EdgeInsets.all(20),
-            decoration: BoxDecoration(
-              gradient: LinearGradient(
-                begin: Alignment.topLeft,
-                end: Alignment.bottomRight,
-                colors: [
-                  const Color(0xFF2a2a3e).withOpacity(0.6),
-                  const Color(0xFF1e1e2e).withOpacity(0.8),
-                ],
-              ),
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(
-                color: Colors.white.withOpacity(0.1),
-                width: 1,
-              ),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withOpacity(0.2),
-                  blurRadius: 10,
-                  spreadRadius: 0,
-                  offset: const Offset(0, 4),
-                ),
-              ],
-            ),
-            child: Row(
-              children: [
-                Container(
-                  width: 50,
-                  height: 50,
-                  decoration: BoxDecoration(
-                    gradient: RadialGradient(
-                      colors: [
-                        Colors.deepPurple.withOpacity(0.4),
-                        Colors.blueAccent.withOpacity(0.2),
-                        Colors.transparent,
-                      ],
-                    ),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: Colors.white.withOpacity(0.1),
-                      width: 1,
-                    ),
-                  ),
-                  child: Icon(
-                    project.projectName.contains('Flutter')
-                        ? Icons.phone_android_rounded
-                        : Icons.code_rounded,
-                    color: Colors.grey.shade200,
-                    size: 24,
-                  ),
-                ),
-                const SizedBox(width: 16),
-                Expanded(
-                  child: Text(
-                    project.projectName,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.w600,
-                      color: Colors.white,
-                      letterSpacing: 0.5,
-                    ),
-                  ),
-                ),
-                Icon(
-                  Icons.arrow_forward_ios_rounded,
-                  size: 16,
-                  color: Colors.grey.shade400,
                 ),
               ],
             ),
@@ -392,104 +323,11 @@ class _SelectoptionscreenState extends State<Selectoptionscreen>
         ),
       ),
     );
-  }
 
-  Widget _buildPopupFooter() {
-    return Container(
-      padding: const EdgeInsets.symmetric(vertical: 12),
-      child: Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        children: [
-          Container(
-            width: 4,
-            height: 4,
-            decoration: BoxDecoration(
-              color: Colors.grey.shade600,
-              shape: BoxShape.circle,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Text(
-            'Swipe or tap to explore',
-            style: TextStyle(
-              fontSize: 12,
-              color: Colors.grey.shade400,
-              letterSpacing: 0.5,
-            ),
-          ),
-          const SizedBox(width: 8),
-          Container(
-            width: 4,
-            height: 4,
-            decoration: BoxDecoration(
-              color: Colors.grey.shade600,
-              shape: BoxShape.circle,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-class BackgroundPainter extends CustomPainter {
-  final double animationValue;
-
-  BackgroundPainter(this.animationValue);
-
-  @override
-  void paint(Canvas canvas, Size size) {
-    final paint = Paint()..style = PaintingStyle.fill;
-
-    // Create dark gradient background
-    final gradient = LinearGradient(
-      begin: Alignment.topLeft,
-      end: Alignment.bottomRight,
-      colors: [
-        const Color(0xFF1a1a2e),
-        const Color(0xFF16213e),
-        const Color(0xFF0f3460),
-        const Color(0xFF533483),
-      ],
-    );
-
-    final rect = Rect.fromLTWH(0, 0, size.width, size.height);
-    paint.shader = gradient.createShader(rect);
-    canvas.drawRect(rect, paint);
-
-    // Add floating circles
-    _drawFloatingCircles(canvas, size, paint);
-  }
-
-  void _drawFloatingCircles(Canvas canvas, Size size, Paint paint) {
-    final random = math.Random(42); // Fixed seed for consistent pattern
-    
-    for (int i = 0; i < 8; i++) {
-      final x = size.width * (0.1 + 0.8 * random.nextDouble());
-      final y = size.height * (0.1 + 0.8 * random.nextDouble());
-      final radius = 20 + 60 * random.nextDouble();
-      
-      // Animate position
-      final animatedX = x + 30 * math.sin(animationValue * 2 * math.pi + i);
-      final animatedY = y + 20 * math.cos(animationValue * 2 * math.pi + i * 0.7);
-      
-      paint.shader = RadialGradient(
-        colors: [
-          Colors.white.withOpacity(0.05),
-          Colors.deepPurple.withOpacity(0.1),
-          Colors.transparent,
-        ],
-      ).createShader(Rect.fromCircle(
-        center: Offset(animatedX, animatedY),
-        radius: radius,
-      ));
-      
-      canvas.drawCircle(Offset(animatedX, animatedY), radius, paint);
-    }
-  }
-
-  @override
-  bool shouldRepaint(BackgroundPainter oldDelegate) {
-    return oldDelegate.animationValue != animationValue;
+    final delay = (150 + 120 * widget.index).ms;
+    return card
+        .animate()
+        .fadeIn(delay: delay, duration: 450.ms)
+        .moveY(begin: 24, end: 0, delay: delay, duration: 450.ms);
   }
 }

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:portfolio/widgets/background/sky_events.dart';
 import 'package:rive/rive.dart';
 
 class Rain extends StatefulWidget {
@@ -74,12 +75,19 @@ class _RainState extends State<Rain> {
                 });
               },
               child: GestureDetector(
-                onTap:()=> playRun() ,
-                child: Rive(
-                  useArtboardSize: true,
-                  artboard: rainArtBoard!, 
-                  fit: BoxFit.cover,
-                  ),
+                onTap:(){
+                  playRun();
+                  // Let the ambient sky rain under the cloud's current spot.
+                  SkyEvents.instance.addCloudRain(
+                      value.toDouble() + 114, widget.top + 95);
+                },
+                child: RepaintBoundary(
+                  child: Rive(
+                    useArtboardSize: true,
+                    artboard: rainArtBoard!,
+                    fit: BoxFit.cover,
+                    ),
+                ),
               ),
             ),
           ),

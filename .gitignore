@@ -41,3 +41,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+doc.md
+# local tool folders: never commit (.playwright-mcp holds a browser profile with cookies)
+.playwright-mcp/
+.agents/
+.claude/
+skills-lock.json
+.deploy-tmp/
+.src-tmp/

@@ -1,17 +1,15 @@
-import 'package:auto_size_text/auto_size_text.dart';
 import 'package:device_frame/device_frame.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_animate/flutter_animate.dart';
-import 'package:flutter_svg/flutter_svg.dart';
-import 'package:google_fonts/google_fonts.dart';
 import 'package:portfolio/Providers/current_state.dart';
 import 'package:portfolio/Providers/theme_provider.dart';
-import 'package:portfolio/Screen/phone_screen_wrapper.dart';
+import 'package:portfolio/os/phone_os.dart';
 import 'package:portfolio/const/data.dart';
 import 'package:custom_button_builder/custom_button_builder.dart';
-import 'package:portfolio/widgets/bird.dart';
-import 'package:portfolio/widgets/frosted_container.dart';
-import 'package:portfolio/widgets/rain_cloud.dart';
+import 'package:portfolio/Services/ambient_audio.dart';
+import 'package:portfolio/widgets/background/ambient_background.dart';
+import 'package:portfolio/widgets/background/sky_life_layer.dart';
+import 'package:portfolio/widgets/side_cards.dart';
 import 'package:provider/provider.dart';
 class HomePage extends StatelessWidget {
   const HomePage({super.key});
@@ -20,9 +18,8 @@ class HomePage extends StatelessWidget {
   Widget build(BuildContext context) {
     final size=MediaQuery.of(context).size;
     final devices=Data.deviceModellist;
-    final colorPalette=Data.colorPalette;
        ThemeProvider theme = Provider.of<ThemeProvider>(context, listen: false);
-    
+
     theme.size = MediaQuery.of(context).size;
     theme.widthRatio = theme.size.width / baseWidth;
     theme.heightRatio = theme.size.height / baseHeight;
@@ -34,33 +31,36 @@ class HomePage extends StatelessWidget {
     return Scaffold(
       body: Stack(
         children: [
-    
-       
-        Consumer<CurrentState>(  // different bet consumer and selecter is that when the listNotifier is called 
-                                 // the consume rebuild again and again and selector check if the variable  
-                                 // which we are looking changes the value then it rebuild 
-          builder: (context,_,__) {
-            return Container(
-              decoration:  BoxDecoration(
-                gradient: currentState.defaultColorModel.gradient
-              ),
-            );
-          }
-        ),
-           
 
-          //SVG Image
-           const Rain(top: 260.0, opposite: true,),
-          phone ? Container():
-          Consumer<CurrentState>(
-            builder: (context,_,__) {
-              return SvgPicture.asset(currentState.defaultColorModel.svgPath,
-              fit: BoxFit.cover,
-              height:size.height ,
+
+        // The Bombay skyline backdrop is built for a wide viewport; on a
+        // phone-width screen the towers pack into an unreadable strip, so
+        // there we drop it for just the theme gradient.
+        Consumer<CurrentState>(
+          builder: (context, cs, __) {
+            if (phone) {
+              return SizedBox.expand(
+                child: DecoratedBox(
+                  decoration: BoxDecoration(
+                    gradient: cs.defaultColorModel.gradient,
+                  ),
+                ),
               );
             }
-          ),
-       const Rain(top: 10.0, opposite: false,),
+            return AmbientBackground(colorModel: cs.defaultColorModel);
+          },
+        ),
+
+        // Flame-driven boid flocks + festival fireworks, over the painted
+        // scene and under the UI. Non-interactive.
+        Consumer<CurrentState>(
+          builder: (context, _, __) {
+            return SkyLifeLayer(
+              colorModel: currentState.defaultColorModel,
+            );
+          },
+        ),
+
 
           Column(
             mainAxisAlignment: MainAxisAlignment.center,
@@ -68,7 +68,7 @@ class HomePage extends StatelessWidget {
               const SizedBox(height: 10,),
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
-                children: [ 
+                children: [
                   phone
                       ? Container()
                       : Column(
@@ -80,50 +80,11 @@ class HomePage extends StatelessWidget {
                                 ..rotateY(-0.06),
                               alignment: Alignment.bottomCenter,
                               child: Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(20),
-                                ),
                                 margin: EdgeInsets.only(
                                     top: 0, bottom: 10 * theme.heightRatio),
-                                child: FrostedContainer(
+                                child: IntroCard(
                                   height: 395 * theme.heightRatio,
                                   width: 247.5 * theme.widthRatio,
-                                  child:  Container(
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                    child: Transform(
-                                      transform: Matrix4.identity()
-                                        ..setEntry(3, 2, 0.01)
-                                        ..rotateY(-0.06),
-                                      alignment: FractionalOffset.center,
-                                      child: Row(
-                                        children: [
-                                          Flexible(
-                                            child: Center(
-                                              child: Padding(
-                                                padding:
-                                                    const EdgeInsets.all(10),
-                                                child: AutoSizeText(
-                                                  'Hi,i am\nAtharva',
-                                                  style: GoogleFonts.exo(
-                                                      fontSize: 35,
-                                                      color: Colors.white,
-                                                      fontWeight:
-                                                          FontWeight.bold),
-                                                  maxFontSize: 35,
-                                                  minFontSize: 15,
-                                                  maxLines: 2,
-                                                ).animate().fadeIn(
-                                                    delay: .8.seconds,
-                                                    duration: .7.seconds),
-                                              ),
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                  ),
                                 ),
                               ),
                             ),
@@ -132,203 +93,93 @@ class HomePage extends StatelessWidget {
                                 ..setEntry(3, 2, 0.009999)
                                 ..rotateY(-0.07),
                               alignment: Alignment.topCenter,
-                              child: FrostedContainer(
-                               
+                              child: ConnectCard(
                                 height: 175.5 * theme.heightRatio,
                                 width: 245 * theme.widthRatio,
-                                child: Center(
-                                  child: Container(
-                                    padding: const EdgeInsets.all(10),
-                                    child: Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.center,
-                                      children: [
-                                        Bird(
-                                          
-                                          width: 100 *
-                                              theme.widthRatio *
-                                              theme.heightRatio,
-                                          height: 100 *
-                                              theme.widthRatio *
-                                              theme.heightRatio,
-                                        ),
-                                        SizedBox(
-                                          height: 10 * theme.heightRatio,
-                                        ),
-                                        Flexible(
-                                            child: GestureDetector(
-                                               onTap: () {
-                                  currentState.launchInBrowser("https://www.linkedin.com/in/atharva-jagtap112/");
-                                },
-                                              child: AutoSizeText(
-                                                                                        "Let's connect!",
-                                                                                        style: GoogleFonts.exo(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.w700,
-                                              fontSize: 28 *
-                                                  theme.widthRatio *
-                                                  theme.heightRatio,
-                                                                                        ),
-                                                                                        textAlign: TextAlign.center,
-                                                                                        maxFontSize: 28,
-                                                                                        minFontSize: 15,
-                                                                                      ),
-                                            )),
-                                      ],
-                                    ).animate().fadeIn(
-                                        delay: 1.seconds, duration: .7.seconds),
-                                  ),
-                                ),
                               ),
                             ),
                           ],
-                        ),
+                        ).animate().fadeIn(
+                            delay: .8.seconds, duration: .7.seconds),
 
-               
+
                   //Device--------------------------------------------------------------------------------------------
                   SizedBox(
                     height: size.height-100,
-                    child: Consumer<CurrentState>(
-                      builder: (context, _,__) {
-                        return DeviceFrame(
-                            device: currentState.currentDevice, 
-                            isFrameVisible: true,
-                            
-                            orientation: Orientation.portrait,
-                            screen: Container(
-                                decoration: BoxDecoration(
-                                gradient: currentState.defaultColorModel.gradient
-                              ),
-                              child:ScreenWrapper(childG: currentState.currentScreen))
-                        );
-                      }
+                    child: RepaintBoundary(
+                      child: Consumer<CurrentState>(
+                        builder: (context, _,__) {
+                          return DeviceFrame(
+                              device: currentState.currentDevice,
+                              isFrameVisible: true,
+
+                              orientation: Orientation.portrait,
+                              screen: Container(
+                                  decoration: BoxDecoration(
+                                  gradient: currentState.defaultColorModel.gradient
+                                ),
+                                child: const PhoneOS())
+                          );
+                        }
+                      ),
                     ),
                   ),
-                     
+
 //-------------------------------------------------------------------------------------------------------------------------------------------------
 
                      phone
                       ? Container()
-                      : 
+                      :
                    Column(
-                  children: [  
+                  children: [
                     //Colors Theme
                     Transform(
                        transform: Matrix4.identity()
-                                
-                             
                                 ..setEntry(3, 2, 0.01)
                                 ..rotateY(0.06),
                               alignment: Alignment.bottomCenter,
-                      child: FrostedContainer( 
-                         height: 395 * theme.heightRatio,
-                                  width: 247.5 * theme.widthRatio,
-                      child: Consumer<CurrentState>(
-                        builder: (context,_,__) {
-                          return Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Wrap(
-                                children: [
-                                  ...List.generate(colorPalette.length , 
-                                  (index) => CustomButton(
-                                    margin: const EdgeInsets.all(10),
-                                  onPressed: (){ currentState.changeTheme(colorPalette[index]); },
-                                  animate: true,
-                                  borderRadius: 100, 
-                                  pressed: currentState.defaultColorModel.color==colorPalette[index].color? Pressed.pressed: Pressed.notPressed,
-                                   width: 50 * theme.widthRatio,
-                                  height: 50 * theme.widthRatio,
-                                  isThreeD: true,
-                                  shadowColor: Colors.white,
-                                  
-                                  backgroundColor: colorPalette[index].color,
-                                  ),)
-                                ],
-                              ),
-                            ],
-                          );
-                        }
-                      ),),
+                      child: Container(
+                        margin: EdgeInsets.only(
+                            top: 0, bottom: 10 * theme.heightRatio),
+                        child: ThemeLabCard(
+                          height: 395 * theme.heightRatio,
+                          width: 247.5 * theme.widthRatio,
+                        ),
+                      ),
                     ),
-                  const SizedBox(height: 10,),
                 Transform(
                               transform: Matrix4.identity()
                                 ..setEntry(3, 2, 0.00999)
                                 ..rotateY(0.06),
                               alignment: Alignment.topCenter,
-                              child: Container(
-                                margin:
-                                    const EdgeInsets.only(top: 0, bottom: 10),
-                                child: FrostedContainer(
-                                  height: 175.5 * theme.heightRatio,
-                                  width: 245 * theme.widthRatio,
-                                  child: Center(
-                                    child: Container(
-                                      margin: const EdgeInsets.all(10),
-                                      padding:
-                                          EdgeInsets.all(10 * theme.widthRatio),
-                                      child: Center(
-                                          child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          AutoSizeText(
-                                            '"Don\'t run after success run after perfection success will follow."',
-                                            style: GoogleFonts.inter(
-                                                // fontSize: 30,
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.w400),
-                                            maxFontSize: 25,
-                                            minFontSize: 10,
-                                            maxLines: 3,
-                                          ),
-                                          Align(
-                                              alignment: Alignment.bottomRight,
-                                              child: AutoSizeText(
-                                                '-Baba Ranchhoddas',
-                                                style: GoogleFonts.inter(
-                                                    // fontSize: 12,
-                                                    color: Colors.white
-                                                        .withOpacity(0.6),
-                                                    fontWeight:
-                                                        FontWeight.w400),
-                                                maxFontSize: 12,
-                                                minFontSize: 6,
-                                                maxLines: 1,
-                                              )),
-                                        ],
-                                      )),
-                                    ),
-                                  ).animate().fadeIn(
-                                      delay: 1.seconds, duration: .7.seconds),
-                                ),
+                              child: QuoteCard(
+                                height: 175.5 * theme.heightRatio,
+                                width: 245 * theme.widthRatio,
                               ),
                             ),
                   ],
-                 )
+                 ).animate().fadeIn(
+                            delay: 1.seconds, duration: .7.seconds)
                 ],
               ),
 
              const SizedBox(height: 10,),
-                    
 
-               //Bottom      
-                Row( 
-                  
+
+               //Bottom
+                Row(
+
                   mainAxisAlignment: MainAxisAlignment.center,
-                  
-                  children: [  
+
+                  children: [
                      ...List.generate(devices.length, (index) => Consumer<CurrentState>(
                     builder: (context,_,__) {
                        if(phone&&Devices.ios.iPad==devices[index].deviceInfo) return Container();
                       return  CustomButton(
                         margin:  EdgeInsets.symmetric(horizontal: phone? 50 : 150 ),
-                        height: 38, 
-                        width: 38, 
-                       onPressed: (){  
+                        height: 38,
+                        width: 38,
+                       onPressed: (){
                       currentState.changeSelectedDevices(devices[index].deviceInfo);
                                       },
                                       backgroundColor: Colors.black,
@@ -338,22 +189,49 @@ class HomePage extends StatelessWidget {
                                       shadowColor: Colors.white,
                                       pressed: (currentState.currentDevice==devices[index].deviceInfo)?  Pressed.pressed : Pressed.notPressed,
                                       child: Icon(devices[index].icon,  color: Colors.white, ) ,
-                      
+
                                       );
                     }
                   )
-                                                             
+
               ,)],
                 )
 
-           
+
 
             ],
-          )
-        
-        
+          ),
+
+          // Synthesized city ambience (web only): waves + distant hum.
+          // Hidden on phone — the ambient scene it pairs with is gone there.
+          if (AmbientAudio.supported && !phone)
+            const Positioned(right: 14, bottom: 12, child: _SoundToggle()),
         ],
       ),
+    );
+  }
+}
+
+class _SoundToggle extends StatefulWidget {
+  const _SoundToggle();
+
+  @override
+  State<_SoundToggle> createState() => _SoundToggleState();
+}
+
+class _SoundToggleState extends State<_SoundToggle> {
+  bool _on = AmbientAudio.enabled;
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      tooltip: _on ? 'Mute city ambience' : 'City ambience',
+      icon: Icon(
+        _on ? Icons.volume_up_rounded : Icons.volume_off_rounded,
+        size: 18,
+        color: Colors.white54,
+      ),
+      onPressed: () => setState(() => _on = AmbientAudio.toggle()),
     );
   }
 }

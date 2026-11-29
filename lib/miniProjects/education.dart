@@ -9,6 +9,12 @@ class Education extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // iPad screen is ~2x a phone's width; scale the books with it.
+    // The Rive artboard is mostly empty margin (the books drop in from the
+    // top), so the box is about twice the screen width and pushed past the
+    // bottom-left corner. On a 390pt phone this is the original 800px box
+    // at left -290 / bottom -250; the tablet scales up with its width.
+    final bookSize = MediaQuery.sizeOf(context).width * 2.05;
     return Scaffold(
       body: Stack(
         fit: StackFit.expand,
@@ -27,19 +33,22 @@ class Education extends StatelessWidget {
             ),
           ),
           
-          const Positioned(
-            right: -120,
-            bottom: -250,
-            child: SizedBox(
-              height: 800,
-              width: 800,
-              child: BookAnimation()
+          // Books anchored bottom-left, like the robot mascot on Skills;
+          // the list is padded so its last card can scroll clear of it.
+          Positioned(
+            left: -bookSize * 0.3625,
+            bottom: -bookSize * 0.3125,
+            child: IgnorePointer(
+              child: SizedBox(
+                height: bookSize,
+                width: bookSize,
+                child: const BookAnimation(),
+              ),
             ),
           ),
            
           ListView.builder(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
-            shrinkWrap: true,
+            padding: EdgeInsets.fromLTRB(16, 20, 16, bookSize * 0.20),
             itemCount: education.length,
             itemBuilder: (context, index) {
               final experience = education[index];
