@@ -310,6 +310,7 @@ body.phone #sound { display: none; }
 .scroll { position: relative; height: 100%; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,.2) transparent; }
 .home.live { position: relative; touch-action: none; }
 .fx-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.fx-canvas.wallpaper { inset: -2px; width: auto; height: auto; }   /* bleed past the rounded screen edge so the theme gradient never peeks through */
 .rive { display: block; width: 100%; height: 100%; }
 hr { border: 0; height: 1px; background: rgba(255,255,255,.10); margin: 22px 0; }
 .spin { width: 18px; height: 18px; border-radius: 50%; border: 2px solid #39D353; border-top-color: transparent; animation: spin .8s linear infinite; flex: none; }
