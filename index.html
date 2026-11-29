@@ -1,39 +1,124 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <!--
-    If you are serving your web app in a path other than the root, change the
-    href value below to reflect the base path you are serving from.
-
-    The path provided below has to start and end with a slash "/" in order for
-    it to work correctly.
-
-    For more details:
-    * https://developer.mozilla.org/en-US/docs/Web/HTML/Element/base
-
-    This is a placeholder for base href that will be replaced by the value of
-    the `--base-href` argument provided to `flutter build`.
-  -->
-  
-
   <meta charset="UTF-8">
-  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
-  <meta name="description" content="Portfolio">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Atharva Jagtap — Full-Stack Developer (Java, Spring Boot, React, Flutter)</title>
+  <meta name="description" content="Atharva Jagtap is a final-year Computer Engineering student in Pune building full-stack and AI-powered products with Java, Spring Boot, microservices, React and Flutter. Projects: IntelliShopy, MeetSpace, Axilink.">
+  <meta name="author" content="Atharva Jagtap">
+  <meta name="keywords" content="Atharva Jagtap, full stack developer, Java developer, Spring Boot, microservices, React, Flutter developer, Pune, portfolio, software engineer">
+  <link rel="canonical" href="https://atharvax.me/">
+  <meta name="theme-color" content="#2196F3">
 
-  <!-- iOS meta tags & icons -->
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
-  <meta name="apple-mobile-web-app-title" content="Atharva Jagtap">
+  <!-- Open Graph / Twitter -->
+  <meta property="og:type" content="profile">
+  <meta property="og:site_name" content="Atharva Jagtap">
+  <meta property="og:title" content="Atharva Jagtap — Full-Stack Developer">
+  <meta property="og:description" content="Backend at heart (Java · Spring Boot · microservices), with React and Flutter on top. Explore the portfolio as a phone OS.">
+  <meta property="og:url" content="https://atharvax.me/">
+  <meta property="og:image" content="https://atharvax.me/icons/Icon-512.png">
+  <meta property="profile:first_name" content="Atharva">
+  <meta property="profile:last_name" content="Jagtap">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:site" content="@heyatharva_">
+  <meta name="twitter:title" content="Atharva Jagtap — Full-Stack Developer">
+  <meta name="twitter:description" content="Java · Spring Boot · microservices · React · Flutter. Explore the portfolio as a phone OS.">
+  <meta name="twitter:image" content="https://atharvax.me/icons/Icon-512.png">
+
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="favicon.png" type="image/png">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
-
-  <!-- Favicon -->
-  <link rel="shortcut icon"  href="favicon.ico" type="image/x-icon"/>
-  <link rel="icon"  href="favicon.ico" type="image/x-icon"/>
-
-  <title>Atharva Jagtap</title>
   <link rel="manifest" href="manifest.json">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Exo:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Open+Sans:wght@400;600;700&family=Poppins:wght@400;600;700&family=Roboto+Mono:wght@400&family=Space+Grotesk:wght@500;600;700&display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="modulepreload" href="js/main.js">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Atharva Jagtap",
+    "url": "https://atharvax.me/",
+    "image": "https://atharvax.me/assets/images/profile_picture.jpg",
+    "email": "mailto:atharvacjagtap2005@gmail.com",
+    "jobTitle": "Full Stack Developer",
+    "worksFor": { "@type": "Organization", "name": "Binex Solutions" },
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "D.Y. Patil College of Engineering, Akurdi, Pune" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Pune", "addressCountry": "IN" },
+    "knowsAbout": ["Java", "Spring Boot", "Microservices", "React", "Flutter", "Kafka", "Redis", "Docker", "MySQL"],
+    "sameAs": [
+      "https://github.com/atharvajagtap112",
+      "https://www.linkedin.com/in/atharva-jagtap112/",
+      "https://x.com/heyatharva_",
+      "https://www.youtube.com/@DsaWithAJ",
+      "https://leetcode.com/u/_Heyatharva/"
+    ]
+  }
+  </script>
 </head>
 <body>
-  <script src="flutter_bootstrap.js" async></script>
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <div id="stage">
+    <div id="row">
+      <div class="side left" id="sideLeft"></div>
+      <div id="deviceSlot"></div>
+      <div class="side right" id="sideRight"></div>
+    </div>
+    <nav id="deviceBar" aria-label="Choose device"></nav>
+  </div>
+  <button id="sound" class="icon-btn" type="button" aria-label="City ambience" title="City ambience"></button>
+
+  <!-- Plain-HTML version of the portfolio, for search engines, screen
+       readers and anyone without JavaScript. Same content as the phone. -->
+  <main id="static" class="sr-only">
+    <h1>Atharva Jagtap — Full-Stack Developer</h1>
+    <p>Final-year Computer Engineering student at D.Y. Patil College of Engineering (DYPCOE), Pune. I work across the full stack: Java and Spring Boot (Spring Security, JWT, microservices, Kafka, MySQL, Docker) behind the scenes, React or Flutter in front. 500+ LeetCode problems solved. Full Stack Developer Intern at Binex Solutions; previously Flutter Developer Intern at Wolfpack Intelligence. Android Lead at Google Developer Group on Campus. 1st place at InnovateX Hackathon and TechSprint Hackathon (GDG).</p>
+
+    <section>
+      <h2>Projects</h2>
+      <article><h3>IntelliShopy — AI-powered e-commerce platform</h3><p>Microservices with Spring Boot, Spring Cloud Gateway and Eureka; semantic search with Gemini and visual search with CLIP + FAISS; Kafka, Redis, Razorpay, Docker. <a href="https://github.com/atharvajagtap112/IntelliShopy">Code</a> · <a href="https://intellishopy.vercel.app">Live demo</a></p></article>
+      <article><h3>MeetSpace — AI-powered video conferencing</h3><p>Spring Boot, React, LiveKit SFU, WebRTC, STOMP WebSocket, Whisper and Gemini meeting summaries, dual JWT auth. <a href="https://github.com/atharvajagtap112/Video--Conferencing-Platform-">Code</a></p></article>
+      <article><h3>Axilink — phone as a wireless desktop controller</h3><p>Flutter, Spring Boot and Python: gyroscope mouse control, screen mirroring, Azure voice commands and OCR. <a href="https://github.com/atharvajagtap112/Axilink">Code</a> · <a href="https://www.youtube.com/watch?v=jjw0VxjGHvM">Video</a></p></article>
+      <article><h3>Drive Clone</h3><p>Spring Boot, React and MySQL file storage with REST APIs. <a href="https://github.com/atharvajagtap112/Drive-BE">Backend</a> · <a href="https://github.com/atharvajagtap112/Drive-FE">Frontend</a></p></article>
+      <article><h3>Flutter apps</h3><p>T Store (e-commerce with Razorpay), Fee Tracker, Meals App, Chat App, and LeetStreak on Google Play.</p></article>
+    </section>
+
+    <section>
+      <h2>Experience</h2>
+      <ul>
+        <li>Full Stack Developer Intern, Binex Solutions (Feb 2026 – present)</li>
+        <li>Flutter Developer Intern, Wolfpack Intelligence LLP (Feb 2025 – May 2025)</li>
+        <li>Android Coordinator, Google Developer Student Clubs (Sept 2024 – present)</li>
+        <li>Coordinator, Competitive Programming and Mentorship Club (Sept 2023 – present)</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <p>Java, Spring Boot, Microservices, React, Flutter, Dart, Spring Security, REST APIs, JWT, MySQL, Firebase, Kafka, Docker, Riverpod, Python, Git, JUnit, Mockito, Swagger, Figma.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <ul>
+        <li><a href="mailto:atharvacjagtap2005@gmail.com">atharvacjagtap2005@gmail.com</a></li>
+        <li><a href="https://github.com/atharvajagtap112">GitHub</a></li>
+        <li><a href="https://www.linkedin.com/in/atharva-jagtap112/">LinkedIn</a></li>
+        <li><a href="https://x.com/heyatharva_">X (Twitter)</a></li>
+        <li><a href="https://leetcode.com/u/_Heyatharva/">LeetCode</a></li>
+        <li><a href="https://www.youtube.com/@DsaWithAJ">YouTube</a></li>
+        <li><a href="https://drive.google.com/drive/folders/1xOotBsa7jgXAPO0yqfTWG1wiozO3zUYy?usp=sharing">Resume</a></li>
+      </ul>
+    </section>
+  </main>
+
+  <noscript><style>#static{position:static!important;width:auto!important;height:auto!important;clip:auto!important;margin:0 auto;max-width:720px;padding:24px;background:#fff;color:#111;font-family:system-ui,sans-serif}#stage,#scene,#sound{display:none}</style></noscript>
+
+  <script src="vendor/rive.js" defer></script>
+  <script type="module" src="js/main.js"></script>
 </body>
 </html>
