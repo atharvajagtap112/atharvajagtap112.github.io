@@ -13,6 +13,7 @@ import { SkyEvents } from './scene.js';
 import { clownfishScene } from './clownfish.js';
 import { trophyScene } from './trophy.js';
 import { devicesScene } from './devices.js';
+import { journeyScene } from './journey.js';
 
 const div = (cls, html = '') => {
   const d = document.createElement('div');
@@ -183,35 +184,9 @@ function expand(body, open, ms) {
 // ================================================================= education
 function education() {
   const el = div('app education');
-  const books = riveCanvas('assets/rive/books_drop.riv', { className: 'books' });
-  el.appendChild(books.canvas);
-  const sc = div('scroll');
-  sc.innerHTML = EDUCATION.map((x, i) => `
-    <div class="edu" style="--c:${x.color};--c08:${rgba(x.color, 0.08)};--c20:${rgba(x.color, 0.2)};--c30:${rgba(x.color, 0.3)};--c80:${rgba(x.color, 0.8)}">
-      <button type="button" class="edu-head" aria-expanded="false" aria-controls="edu${i}">
-        <span class="edu-bar"></span>
-        <span class="edu-main">
-          <span class="edu-title">${esc(x.title)}</span>
-          <span class="edu-co">${esc(x.company)}</span>
-          <span class="edu-pill">${icon('calendar_today', 14)}<span>${esc(x.start)} - ${esc(x.end)}</span>${icon('location_on', 14)}<span class="edu-loc">${esc(x.location)}</span></span>
-        </span>
-        <span class="edu-chev">${icon('keyboard_arrow_down', 24)}</span>
-      </button>
-      <div class="edu-body" id="edu${i}"><div class="edu-inner">
-        ${x.bullets.map(b => `<div class="edu-pt"><i></i><span>${esc(b)}</span></div>`).join('')}
-      </div></div>
-    </div>`).join('');
-  sc.addEventListener('click', e => {
-    const h = e.target.closest('.edu-head');
-    if (!h) return;
-    const card = h.parentElement;
-    const open = !card.classList.contains('open');
-    card.classList.toggle('open', open);
-    h.setAttribute('aria-expanded', open);
-    expand(card.querySelector('.edu-body'), open, 200);
-  });
-  el.appendChild(sc);
-  return { el, destroy: books.destroy };
+  const j = journeyScene();
+  el.appendChild(j.el);
+  return { el, destroy: j.destroy };
 }
 
 // ============================================================== achievements

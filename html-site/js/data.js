@@ -223,20 +223,20 @@ export const EDUCATION = [
   {
     color: '#F44336', location: 'Pune, MAHARASHTRA', title: 'Computer Engineering',
     company: 'D.Y. Patil College of Engineering, Akurdi', start: 'June 2023', end: 'Present',
-    bullets: ['Currently pursuing BE in Computer Engineering, second year.'],
-    grade: '9.2 CGPA',
+    bullets: ['Final year of BE in Computer Engineering, graduating in 2027.'],
+    grade: '8.9 CGPA',
   },
   {
     color: '#2196F3', location: 'Pune, MAHARASHTRA', title: 'Higher Secondary Education (HSC)',
-    company: 'Shree Samarth Jr college Pune', start: 'June 2022', end: 'June 2023',
-    bullets: ['Completed HSC with score of 76%'],
-    grade: '85%',
+    company: 'Shree Samarth Jr college Pune', start: 'June 2021', end: 'March 2023',
+    bullets: ['Completed HSC with a score of 76%.'],
+    grade: '76%',
   },
   {
     color: '#9C27B0', location: 'Pune, MAHARASHTRA', title: 'Secondary School Education (SSC)',
-    company: 'Priyadarshini English Medium School', start: 'June 2019', end: 'June 2020',
-    bullets: ['completed SSC with a score of 72%.'],
-    grade: '92%',
+    company: 'Priyadarshini English Medium School', start: 'June 2020', end: 'March 2021',
+    bullets: ['Completed SSC with a score of 72%.'],
+    grade: '72%',
   },
 ];
 
@@ -283,7 +283,7 @@ export const APPS = [
   { title: 'LinkedIn', asset: 'linkedin.svg', link: LINKS.linkedin },
   { title: 'X', asset: 'x.svg', link: LINKS.twitter },
   { title: 'Experience', bg: '#110B2B', icon: 'badge', screen: 'experience' },
-  { title: 'Education', bg: '#FFFFFF', icon: 'school', screen: 'education' },
+  { title: 'Education', bg: '#FFFFFF', icon: 'school', screen: 'education', immersive: true },
   { title: 'Achievements', bg: '#101014', asset: 'achievement.svg', screen: 'achievements' },
   { title: 'Terminal', bg: '#0D1117', icon: 'terminal', screen: 'terminal' },
   { title: 'Dev Stats', bg: '#0D1117', icon: 'insights', screen: 'devstats' },

@@ -31,6 +31,7 @@ const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 
 const clock = d => `${d.getHours() % 12 || 12}:${String(d.getMinutes()).padStart(2, '0')}`;
 const EASE_OUT_CUBIC = 'cubic-bezier(0.33, 1, 0.68, 1)';
 const EASE_IN_CUBIC = 'cubic-bezier(0.32, 0, 0.67, 0)';
+const EASE_APP = 'cubic-bezier(0.2, 0.9, 0.25, 1)';     // quick start, long soft landing
 
 export class PhoneOS {
   constructor(slot, state) {
@@ -105,16 +106,20 @@ export class PhoneOS {
     const prev = this.phase;
     this.phase = phase;
     const { layer, old } = this.render(true);
-    const opts = { duration: 500, fill: 'both' };
+    const opts = { duration: 560, fill: 'both', easing: EASE_APP };
     if (phase === 'lock') {
-      layer.animate([{ transform: 'translateY(-100%)' }, { transform: 'none' }], { ...opts, easing: EASE_OUT_CUBIC });
+      layer.animate([{ transform: 'translateY(-100%)' }, { transform: 'none' }], opts);
     } else {
-      layer.animate([{ opacity: 0, transform: 'scale(1.08)' }, { opacity: 1, transform: 'none' }], { ...opts, easing: EASE_OUT_CUBIC });
+      layer.animate([{ opacity: 0, transform: 'scale(1.06)' }, { opacity: 1, transform: 'none' }], opts);
+      if (phase === 'unlocked') layer.querySelectorAll('.app-tile').forEach((t, i) =>
+        t.animate([{ opacity: 0, transform: 'translateY(16px) scale(.9)' }, { opacity: 1, transform: 'none' }],
+          { duration: 520, delay: 120 + i * 28, easing: EASE_APP, fill: 'backwards' }));
     }
     old.forEach(o => {
+      o.style.pointerEvents = 'none';
       const a = prev === 'lock'
-        ? o.animate([{ transform: o.style.transform || 'none' }, { transform: 'translateY(-100%)' }], { ...opts, easing: EASE_IN_CUBIC })
-        : o.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(1.08)' }], { ...opts, easing: EASE_IN_CUBIC });
+        ? o.animate([{ transform: o.style.transform || 'none', opacity: 1 }, { transform: 'translateY(-100%)', opacity: 0.6 }], opts)
+        : o.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(0.96)' }], opts);
       a.onfinish = () => o.remove();
     });
   }
@@ -186,18 +191,19 @@ export class PhoneOS {
     el.addEventListener('pointermove', e => {
       if (startY == null) return;
       const dy = (e.clientY - startY) / this.k;
-      drag = Math.max(-160, Math.min(0, dy));
+      drag = Math.max(-420, Math.min(0, dy));
       const now = performance.now();
       vel = (e.clientY - lastY) / this.k / Math.max(1, now - lastT) * 1000;
       lastY = e.clientY; lastT = now;
-      inner.style.transform = `translateY(${drag * 0.6}px)`;
+      inner.style.transform = `translateY(${drag}px)`;
+      inner.style.opacity = 1 + drag / 700;
     });
     const end = () => {
       if (startY == null) return;
       startY = null;
       if (drag < -80 || vel < -300) { unlock(); return; }
-      inner.style.transition = 'transform 120ms';
-      inner.style.transform = 'none';
+      inner.style.transition = `transform 380ms ${EASE_APP}, opacity 380ms`;
+      inner.style.transform = 'none'; inner.style.opacity = 1;
     };
     el.addEventListener('pointerup', end);
     el.addEventListener('pointercancel', end);
@@ -245,9 +251,11 @@ export class PhoneOS {
     const view = document.createElement('div');
     view.className = 'view';
     const s = this.screen;
-    const light = s && s.bg.toUpperCase() === '#FFFFFF';
+    const light = s && s.bg.toUpperCase() === '#FFFFFF' && !s.immersive;
+    view.classList.toggle('immersive', !!(s && s.immersive));
     this.osEl.classList.toggle('on-home', !s);
     this.osEl.querySelector('.status').classList.toggle('dark', !!light);
+    this.osEl.querySelector('.status').classList.toggle('over', !!(s && s.immersive));
     if (!s) {
       const home = this.homeScreen();
       const wp = WALLPAPERS[this.state.wallpaper];
@@ -273,17 +281,21 @@ export class PhoneOS {
     const old = [...this.views.children];
     this.views.appendChild(view);
     if (!animate) { old.forEach(o => o.remove()); return; }
-    // iOS-style: the app zooms out of the icon that was tapped.
+    // iOS-style: the app grows out of the icon that was tapped and shrinks back into it.
     const origin = `${this.origin[0]}% ${this.origin[1]}%`;
-    view.style.transformOrigin = origin;
-    view.animate([{ opacity: 0, transform: 'scale(0.35)' }, { opacity: 1, transform: 'none' }],
-      { duration: 380, easing: EASE_OUT_CUBIC, fill: 'both' });
-    old.forEach(o => {
-      o.style.transformOrigin = origin;
-      o.style.pointerEvents = 'none';
-      o.animate([{ opacity: 1, transform: 'none' }, { opacity: 0, transform: 'scale(0.35)' }],
-        { duration: 380, easing: EASE_IN_CUBIC, fill: 'both' }).onfinish = () => o.remove();
-    });
+    const opts = { duration: s ? 480 : 440, easing: EASE_APP, fill: 'both' };
+    const fromIcon = [{ transform: 'scale(0.14)', opacity: 0, borderRadius: '48px' }, { opacity: 1, offset: 0.3 }, { transform: 'none', opacity: 1, borderRadius: '0px' }];
+    const behind = [{ transform: 'none', opacity: 1 }, { transform: 'scale(0.94)', opacity: 0.4 }];
+    old.forEach(o => { o.style.pointerEvents = 'none'; o.style.transformOrigin = origin; });
+    if (s) {
+      view.style.transformOrigin = origin;
+      view.animate(fromIcon, opts);
+      old.forEach(o => { o.animate(behind, opts).onfinish = () => o.remove(); });
+    } else {
+      this.views.insertBefore(view, this.views.firstChild);      // the closing app stays on top
+      view.animate([...behind].reverse(), opts);
+      old.forEach(o => { o.animate([...fromIcon].reverse(), opts).onfinish = () => o.remove(); });
+    }
   }
 
   homeScreen() {
@@ -309,7 +321,7 @@ export class PhoneOS {
         ((ir.left + ir.width / 2 - r.left) / r.width) * 100,
         ((ir.top + ir.height / 2 - r.top) / r.height) * 100,
       ];
-      this.open({ name: app.screen, title: app.title, bg: app.bg });
+      this.open({ name: app.screen, title: app.title, bg: app.bg, immersive: app.immersive });
     });
     return el;
   }
