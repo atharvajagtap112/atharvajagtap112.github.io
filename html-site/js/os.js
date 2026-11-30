@@ -305,7 +305,7 @@ export class PhoneOS {
       <a class="app-tile" href="${a.link ? esc(a.link) : `#${a.screen}`}" data-i="${i}"
          ${a.link ? 'target="_blank" rel="noopener"' : ''} aria-label="${esc(a.title)}">
         <span class="app-ic">${a.asset
-          ? `<img src="assets/icons/${a.asset}" alt="" width="${this.tab ? 56 : 32}" height="${this.tab ? 56 : 32}" loading="lazy">`
+          ? `<img src="assets/icons/${a.asset}" alt="" width="${this.tab ? 56 : 32}" height="${this.tab ? 56 : 32}" decoding="async">`
           : icon(a.icon, this.tab ? 50 : 35)}</span>
         <span class="app-name">${esc(a.title)}</span>
       </a>`).join('');

@@ -377,6 +377,13 @@ const DOT = (() => { const r = rng(5); return Array.from({ length: 150 }, () => 
 const SPECK = (() => { const r = rng(6); return Array.from({ length: 46 }, () => [r(), r(), r(), r()]); })();
 const BEAMS = [-2.6, -1.35, -0.2, 0.95, 2.1, 3.2];
 
+// The anemone needs WARM physics steps before its first frame. Doing them on open stalls the
+// app-open animation, so a settled anemone is prepared in idle time and handed to the next scene.
+let ready = null;
+const idle = window.requestIdleCallback || (f => setTimeout(f, 300));
+const prepare = () => idle(() => { const a = new Anemone(); a.at(0); ready = a; }, { timeout: 1500 });
+prepare();
+
 /** The scene as an element: { el, destroy }. */
 export function clownfishScene() {
   const el = document.createElement('div');
@@ -389,7 +396,8 @@ export function clownfishScene() {
   credit.target = '_blank'; credit.rel = 'noopener';
   
   const glows = [0, 1].map(i => { const c = document.createElement('canvas'); c.className = `fx-canvas reef-glow g${i}`; return c; });
-  const reef = new Anemone();
+  const reef = ready || new Anemone();
+  if (ready) { ready = null; prepare(); }
   const pal = new Map();
   const colour = (r, g, b) => {
     const k = (clamp(r * 31, 0, 31) | 0) << 10 | (clamp(g * 31, 0, 31) | 0) << 5 | (clamp(b * 31, 0, 31) | 0);
