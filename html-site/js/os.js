@@ -3,7 +3,7 @@
 import { APPS, ACHIEVEMENTS, JAVA_PROJECTS } from './data.js';
 import { icon } from './icons.js';
 import { esc, openLink, paletteCss } from './util.js';
-import { renderApp } from './apps.js';
+import { renderApp, prewarmJourney } from './apps.js';
 import { dandelion } from './wallpapers/dandelion.js';
 import { koi } from './wallpapers/koi.js';
 
@@ -133,12 +133,28 @@ export class PhoneOS {
       <div class="boot-name">ATHARVA OS</div>
       <div class="boot-bar"><i></i></div>
       <div class="boot-ver">portfolio_os v2.0</div>`;
-    this.timers.push(setTimeout(() => this.switchPhase('lock'), 3200));
+    // Real loading: the bar fills as the app icons, the device frame and the fonts arrive.
+    // At least ~1.4 s so the logo is seen, at most 8 s so a slow network never blocks the phone.
+    const bar = el.querySelector('.boot-bar i');
+    const img = src => new Promise(r => { const i = new Image(); i.onload = i.onerror = () => r(); i.src = src; });
+    const jobs = [...new Set(APPS.filter(a => a.asset).map(a => `assets/icons/${a.asset}`))].map(img);
+    jobs.push(img(`assets/frames/${this.dev.svg}.svg`));
+    if (document.fonts) for (const f of ['600 16px Exo', '400 16px Inter', '600 16px Inter', '700 12px "Open Sans"', '600 16px Poppins', '400 16px "JetBrains Mono"'])
+      jobs.push(document.fonts.load(f).catch(() => {}));
+    let done = 0;
+    for (const j of jobs) j.then(() => { bar.style.transform = `scaleX(${++done / jobs.length})`; });
+    const t0 = performance.now();
+    Promise.race([Promise.all(jobs), new Promise(r => setTimeout(r, 8000))]).then(() => {
+      if (this.phase !== 'boot') return;
+      this.timers.push(setTimeout(() => { if (this.phase === 'boot') this.switchPhase('lock'); },
+        Math.max(0, 1400 - (performance.now() - t0)) + 250));
+    });
     return el;
   }
 
   // ---------------------------------------------------------------- lock
   lockScreen() {
+    prewarmJourney(this.dev.sw);
     const a = ACHIEVEMENTS[0];
     const el = document.createElement('div');
     el.className = 'layer lock';

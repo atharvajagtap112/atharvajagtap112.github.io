@@ -224,11 +224,10 @@ body.phone #sound { display: none; }
 }
 .boot-name { margin-top: 24px; font: 600 16px Exo, sans-serif; letter-spacing: 6px; color: rgba(255,255,255,.9); animation: bootFade .8s ease-in both; }
 .boot-bar { margin-top: 40px; width: 140px; height: 4px; border-radius: 4px; overflow: hidden; background: rgba(255,255,255,.12); }
-.boot-bar i { display: block; height: 100%; width: 100%; background: #00D4FF; transform-origin: 0 50%; animation: bootBar 2.4s .64s cubic-bezier(.65,0,.35,1) both; }
+.boot-bar i { display: block; height: 100%; width: 100%; background: #00D4FF; transform-origin: 0 50%; transform: scaleX(0); transition: transform .35s cubic-bezier(.22,1,.36,1); }
 .boot-ver { margin-top: 14px; font: 400 10px var(--mono); color: rgba(255,255,255,.4); }
 @keyframes bootFade { from { opacity: 0 } to { opacity: 1 } }
 @keyframes bootPop { from { transform: scale(.7) } to { transform: scale(1) } }
-@keyframes bootBar { from { transform: scaleX(0) } to { transform: scaleX(1) } }
 
 .lock { cursor: grab; touch-action: none; outline: none; }
 .lock:active { cursor: grabbing; }

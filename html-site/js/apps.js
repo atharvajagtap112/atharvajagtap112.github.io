@@ -13,7 +13,8 @@ import { SkyEvents } from './scene.js';
 import { clownfishScene } from './clownfish.js';
 import { trophyScene } from './trophy.js';
 import { devicesScene } from './devices.js';
-import { journeyScene } from './journey.js';
+import { journeyScene, prewarmJourney } from './journey.js';
+export { prewarmJourney };
 
 const div = (cls, html = '') => {
   const d = document.createElement('div');

@@ -878,6 +878,20 @@ function ridden(c, x, y, A, H, look, kind, facing, spin, t) {
 }
 
 // ---- the screen ------------------------------------------------------------------------------
+// Painting the world is the slow part (~100 ms+), so it is done once per width and kept, with one
+// tinted copy per light. prewarmJourney paints it in idle time before Education is ever opened.
+const worlds = new Map();
+function worldFor(w, pal) {
+  let W = worlds.get(w);
+  if (!W) { W = build(w); W.tints = {}; worlds.set(w, W); }
+  W.tints[pal.name] ||= tinted(W, pal);
+  return W;
+}
+export function prewarmJourney(w) {
+  const idle = window.requestIdleCallback || (f => setTimeout(f, 200));
+  idle(() => worldFor(w, palette()), { timeout: 4000 });
+}
+
 export function journeyScene() {
   const el = document.createElement('div');
   el.className = 'journey';
@@ -930,7 +944,7 @@ export function journeyScene() {
 
   const fx = loopCanvas((c, w, h, t) => {
     const key = `${Math.round(w)}`;
-    if (key !== size) { size = key; W = build(w); world = tinted(W, pal); s = W.stopS[at]; stage = stageAt(s); camY = null; }
+    if (key !== size) { size = key; W = worldFor(w, pal); world = W.tints[pal.name]; s = W.stopS[at]; stage = stageAt(s); camY = null; }
     const dt = last == null ? 0 : clamp(t - last, 0, 0.1); last = t;
     const k = W.k;
 
@@ -1070,6 +1084,6 @@ export function journeyScene() {
   show(at);
   setOpen(false);
   el.append(fx.canvas, card, hint);
-  const off = state.on(p => { if ('palette' in p) { pal = palette(); if (W) world = tinted(W, pal); } });
+  const off = state.on(p => { if ('palette' in p) { pal = palette(); if (W) world = worldFor(size | 0, pal).tints[pal.name]; } });
   return { el, destroy() { off(); fx.destroy(); } };
 }

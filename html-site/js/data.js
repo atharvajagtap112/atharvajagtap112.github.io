@@ -294,5 +294,5 @@ export const APPS = [
   { title: 'LeetCode', asset: 'leetcode.svg', link: LINKS.leetcode },
   { title: 'Cloud', asset: 'google-cloud-icon.svg', link: LINKS.cloud },
   { title: 'Play Store', asset: 'play.svg', link: LINKS.playStore },
-  { title: 'LeetStreak', asset: 'LeetStreak.svg', link: LINKS.leetStreak },
+  { title: 'LeetStreak', asset: 'leetstreak.png', link: LINKS.leetStreak },
 ];
