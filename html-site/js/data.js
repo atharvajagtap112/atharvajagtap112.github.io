@@ -205,12 +205,12 @@ export const EXPERIENCE = [
   },
   {
     color: '#2196F3', location: 'Pune', title: 'Android Coordinator',
-    company: 'Google Developer Student Clubs', start: 'Sept 2024', end: 'Present',
+    company: 'Google Developer Student Clubs', start: 'Sept 2024', end: 'Oct 2026',
     bullets: ['Collaboration and guiding peers on tools and frameworks.'],
   },
   {
     color: '#FF5252', location: 'Pune', title: 'Coordinator',
-    company: 'Competitive Programming and Mentorship Club.', start: 'Sept 2023', end: 'Present',
+    company: 'Competitive Programming and Mentorship Club.', start: 'Sept 2023', end: 'June 2025',
     bullets: [
       '- Assisting students in developing their problem-solving skills and coding abilities.',
       '- Leet Code, Hacker Rank, Java.',
