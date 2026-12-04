@@ -15,7 +15,7 @@ const listeners = new Set();
 export const state = {
   palette: PALETTES[paletteIndexForLocalHour()],
   device: 'iphone',
-  wallpaper: (() => { try { return localStorage.getItem('wallpaper') || 'none'; } catch { return 'none'; } })(),
+  wallpaper: (() => { try { return localStorage.getItem('wallpaper') || 'dandelion'; } catch { return 'dandelion'; } })(),
   set(patch) {
     Object.assign(this, patch);
     if ('wallpaper' in patch) try { localStorage.setItem('wallpaper', patch.wallpaper); } catch {}
